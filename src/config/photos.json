@@ -1,0 +1,282 @@
+{
+  "hero": {
+    "src": "/images/home-hero-gray-home-white-trim-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home-hero-gray-home-white-trim-480.webp 480w, /images/home-hero-gray-home-white-trim-768.webp 768w"
+  },
+  "about": {
+    "src": "/images/about-home-with-fernandez-yard-sign.webp",
+    "width": 640,
+    "height": 480
+  },
+  "svcInterior": {
+    "src": "/images/service-interior-dining-room-kitchen.webp",
+    "width": 768,
+    "height": 576
+  },
+  "svcExterior": {
+    "src": "/images/service-exterior-blue-gray-home-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/service-exterior-blue-gray-home-480.webp 480w, /images/service-exterior-blue-gray-home-768.webp 768w"
+  },
+  "svcResidential": {
+    "src": "/images/service-residential-cape-cod-navy-shutters-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/service-residential-cape-cod-navy-shutters-480.webp 480w, /images/service-residential-cape-cod-navy-shutters-768.webp 768w"
+  },
+  "svcCommercial": {
+    "src": "/images/service-commercial-colonial-office-building-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/service-commercial-colonial-office-building-480.webp 480w, /images/service-commercial-colonial-office-building-768.webp 768w"
+  },
+  "svcPressure": {
+    "src": "/images/service-pressure-washing-driveway-surface-cleaner.webp",
+    "width": 768,
+    "height": 576
+  },
+  "gDeckWash": {
+    "src": "/images/gallery-pressure-washing-deck-and-patio.webp",
+    "width": 768,
+    "height": 576
+  },
+  "pPressurePatio": {
+    "src": "/images/project-pressure-washing-patio.webp",
+    "width": 768,
+    "height": 1024
+  },
+  "pPressureSiding": {
+    "src": "/images/project-pressure-washing-siding-wand.webp",
+    "width": 768,
+    "height": 1024
+  },
+  "pPressureDriveway": {
+    "src": "/images/project-pressure-washing-driveway.webp",
+    "width": 768,
+    "height": 1024
+  },
+  "wallProgress": {
+    "src": "/images/pressure-washing-commercial-wall-in-progress.webp",
+    "width": 430,
+    "height": 576
+  },
+  "pInteriorKitchen": {
+    "src": "/images/project-interior-kitchen-dining-view.webp",
+    "width": 768,
+    "height": 576
+  },
+  "gOfficeHall": {
+    "src": "/images/gallery-commercial-office-hallway.webp",
+    "width": 720,
+    "height": 960
+  },
+  "gOfficeTeal": {
+    "src": "/images/gallery-commercial-office-teal-accent-wall.webp",
+    "width": 720,
+    "height": 960
+  },
+  "gColonial": {
+    "src": "/images/gallery-exterior-white-colonial-green-shutters.webp",
+    "width": 768,
+    "height": 577
+  },
+  "gAerial": {
+    "src": "/images/gallery-exterior-white-home-stone-chimneys-aerial.webp",
+    "width": 657,
+    "height": 348
+  },
+  "stoneBefore": {
+    "src": "/images/stone-cottage-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/stone-cottage-before-480.webp 480w, /images/stone-cottage-before-768.webp 768w"
+  },
+  "stoneAfter": {
+    "src": "/images/stone-cottage-after-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/stone-cottage-after-480.webp 480w, /images/stone-cottage-after-768.webp 768w"
+  },
+  "brickBefore": {
+    "src": "/images/brick-home-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/brick-home-before-480.webp 480w, /images/brick-home-before-768.webp 768w"
+  },
+  "brickAfter": {
+    "src": "/images/brick-home-after-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/brick-home-after-480.webp 480w, /images/brick-home-after-768.webp 768w"
+  },
+  "ranchBefore": {
+    "src": "/images/ranch-home-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/ranch-home-before-480.webp 480w, /images/ranch-home-before-768.webp 768w"
+  },
+  "ranchAfter": {
+    "src": "/images/ranch-home-after-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/ranch-home-after-480.webp 480w, /images/ranch-home-after-768.webp 768w"
+  },
+  "capeBefore": {
+    "src": "/images/cape-cod-home-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/cape-cod-home-before-480.webp 480w, /images/cape-cod-home-before-768.webp 768w"
+  },
+  "stuccoBefore": {
+    "src": "/images/stucco-dormer-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/stucco-dormer-before-480.webp 480w, /images/stucco-dormer-before-768.webp 768w"
+  },
+  "stuccoAfter": {
+    "src": "/images/stucco-dormer-after.webp",
+    "width": 480,
+    "height": 360
+  },
+  "blueBefore": {
+    "src": "/images/blue-house-before-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/blue-house-before-480.webp 480w, /images/blue-house-before-768.webp 768w"
+  },
+  "blueAfter": {
+    "src": "/images/blue-house-after-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/blue-house-after-480.webp 480w, /images/blue-house-after-768.webp 768w"
+  },
+  "porchBefore": {
+    "src": "/images/porch-floor-before-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/porch-floor-before-480.webp 480w, /images/porch-floor-before-720.webp 720w"
+  },
+  "porchAfter": {
+    "src": "/images/porch-floor-after-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/porch-floor-after-480.webp 480w, /images/porch-floor-after-720.webp 720w"
+  },
+  "taupeBefore": {
+    "src": "/images/home-repaint-before-640.webp",
+    "width": 640,
+    "height": 480,
+    "srcSet": "/images/home-repaint-before-480.webp 480w, /images/home-repaint-before-640.webp 640w"
+  },
+  "deck1Before": {
+    "src": "/images/deck-color-before-weathered-brown-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/deck-color-before-weathered-brown-480.webp 480w, /images/deck-color-before-weathered-brown-768.webp 768w"
+  },
+  "deck1After": {
+    "src": "/images/deck-color-after-gray-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/deck-color-after-gray-480.webp 480w, /images/deck-color-after-gray-768.webp 768w"
+  },
+  "deck2Before": {
+    "src": "/images/backyard-deck-before-bare-weathered-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/backyard-deck-before-bare-weathered-480.webp 480w, /images/backyard-deck-before-bare-weathered-720.webp 720w"
+  },
+  "deck2After": {
+    "src": "/images/backyard-deck-after-gray-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/backyard-deck-after-gray-480.webp 480w, /images/backyard-deck-after-gray-720.webp 720w"
+  },
+  "deck3Before": {
+    "src": "/images/deck-painting-before-taped-prep-683.webp",
+    "width": 683,
+    "height": 512,
+    "srcSet": "/images/deck-painting-before-taped-prep-480.webp 480w, /images/deck-painting-before-taped-prep-683.webp 683w"
+  },
+  "deck3After": {
+    "src": "/images/deck-painting-after-burgundy-683.webp",
+    "width": 683,
+    "height": 512,
+    "srcSet": "/images/deck-painting-after-burgundy-480.webp 480w, /images/deck-painting-after-burgundy-683.webp 683w"
+  },
+  "deck4Before": {
+    "src": "/images/deck-work-underway-honey-wood-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/deck-work-underway-honey-wood-480.webp 480w, /images/deck-work-underway-honey-wood-768.webp 768w"
+  },
+  "deck4After": {
+    "src": "/images/deck-after-red-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/deck-after-red-480.webp 480w, /images/deck-after-red-768.webp 768w"
+  },
+  "barnBefore": {
+    "src": "/images/barn-before-faded-peeling-red-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/barn-before-faded-peeling-red-480.webp 480w, /images/barn-before-faded-peeling-red-720.webp 720w"
+  },
+  "barnAfter": {
+    "src": "/images/barn-after-fresh-red-white-trim-720.webp",
+    "width": 720,
+    "height": 960,
+    "srcSet": "/images/barn-after-fresh-red-white-trim-480.webp 480w, /images/barn-after-fresh-red-white-trim-720.webp 720w"
+  },
+  "dining1": {
+    "src": "/images/dining-room-stage-1-wallpaper-removal-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/dining-room-stage-1-wallpaper-removal-480.webp 480w, /images/dining-room-stage-1-wallpaper-removal-768.webp 768w"
+  },
+  "dining2": {
+    "src": "/images/dining-room-stage-2-prep-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/dining-room-stage-2-prep-480.webp 480w, /images/dining-room-stage-2-prep-768.webp 768w"
+  },
+  "dining3": {
+    "src": "/images/dining-room-stage-3-finished-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/dining-room-stage-3-finished-480.webp 480w, /images/dining-room-stage-3-finished-768.webp 768w"
+  },
+  "commBefore": {
+    "src": "/images/commercial-building-stage-1-peeling-trim-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/commercial-building-stage-1-peeling-trim-480.webp 480w, /images/commercial-building-stage-1-peeling-trim-768.webp 768w"
+  },
+  "commProgress": {
+    "src": "/images/commercial-building-stage-2-in-progress-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/commercial-building-stage-2-in-progress-480.webp 480w, /images/commercial-building-stage-2-in-progress-768.webp 768w"
+  },
+  "prepBefore": {
+    "src": "/images/exterior-repaint-taped-and-prepped-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/exterior-repaint-taped-and-prepped-480.webp 480w, /images/exterior-repaint-taped-and-prepped-768.webp 768w"
+  },
+  "tapeBefore": {
+    "src": "/images/exterior-trim-taped-and-prepped-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/exterior-trim-taped-and-prepped-480.webp 480w, /images/exterior-trim-taped-and-prepped-768.webp 768w"
+  },
+  "tapeAfter": {
+    "src": "/images/exterior-trim-finished-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/exterior-trim-finished-480.webp 480w, /images/exterior-trim-finished-768.webp 768w"
+  }
+}

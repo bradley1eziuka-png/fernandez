@@ -1,0 +1,3 @@
+# Indexing is disabled for this build (VITE_ALLOW_INDEXING is not "true").
+User-agent: *
+Disallow: /
