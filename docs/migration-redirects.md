@@ -2,7 +2,7 @@
 
 Evidence: live WordPress crawl (internal links), the WordPress REST API (`/wp-json/wp/v2/*`, all post types), `sitemap.xml` and direct status probes, all read-only, December 2026. Nothing here assumes a page is indexed or ranking: the live `sitemap.xml` lists only 7 entries (`/services-2/`, `/`, `/portfolio/`, `/service-area/`, `/about/`, `/contact/`), yet `/services/` and four service pages are public, indexable (no noindex) and cross-linked, so all of them are treated as potentially indexed.
 
-Source of truth: `src/config/redirects.json`. It feeds (1) Vercel edge routes compiled in `vite.config.ts` (301s answered by the CDN) and (2) the runtime fallback in `src/lib/edge-rules.ts`, called from `src/server.ts`, which also covers `vite dev`. `npm run check` fails on chains, duplicates or non-canonical targets.
+Source of truth: `src/config/redirects.json`. It feeds (1) Vercel edge routes compiled in `vite.config.ts` for the path redirects (301s answered by the CDN; Vercel keeps the query string on these). The WordPress `?p=ID` redirects are answered by the function fallback instead, because Vercel edge redirects append the original query (`/about/?p=18`) and (2) the runtime fallback in `src/lib/edge-rules.ts`, called from `src/server.ts`, which also covers `vite dev`. `npm run check` fails on chains, duplicates or non-canonical targets.
 
 ## Live URL -> new URL
 

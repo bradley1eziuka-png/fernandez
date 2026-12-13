@@ -8,35 +8,25 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "@leadconnector/vite-tanstack-config";
 
-// Legacy WordPress redirects (src/config/redirects.json) compiled into Vercel edge routes, so on
+// Legacy WordPress path redirects (src/config/redirects.json) compiled into Vercel edge routes, so on
 // Vercel they are answered by the CDN as permanent 301s before any function runs. The same file
 // also drives the runtime fallback in src/lib/edge-rules.ts (used by `vite dev` and non-Vercel hosts).
 type RedirectConfig = {
   paths: { from: string; to: string }[];
-  wpIds: Record<string, string>;
 };
 const redirectConfig = JSON.parse(
   readFileSync(new URL("./src/config/redirects.json", import.meta.url), "utf8"),
 ) as RedirectConfig;
 const escapeRe = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// WordPress ?p=ID / ?page_id=ID redirects are deliberately NOT edge routes: Vercel appends the original
+// query string to an edge redirect (/about/?p=18). The runtime fallback (src/lib/edge-rules.ts) redirects
+// them cleanly to /about/, so they are answered by the server function instead.
 const vercelRedirectRoutes = [
   ...redirectConfig.paths.map(({ from, to }) => ({
     src: `^${escapeRe(from.replace(/\/$/, ""))}/?$`,
     status: 301,
     headers: { Location: to },
   })),
-  ...Object.entries(redirectConfig.wpIds)
-    // "/" targets are handled by the runtime fallback only: an edge rule from "/?p=24" to "/" could
-    // loop if the platform carries the query string over.
-    .filter(([id, to]) => /^\d+$/.test(id) && to !== "/")
-    .flatMap(([id, to]) =>
-      ["p", "page_id"].map((key) => ({
-        src: "^/$",
-        has: [{ type: "query", key, value: `^${id}$` }],
-        status: 301,
-        headers: { Location: to },
-      })),
-    ),
 ];
 
 export default defineConfig({
