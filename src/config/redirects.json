@@ -1,0 +1,81 @@
+{
+  "_readme": "Single source of truth for legacy WordPress -> new site redirects. Read by src/lib/edge-rules.ts (runtime, src/server.ts) and by vite.config.ts (Vercel edge routes). Every entry is a permanent 301 to a page that exists and returns 200. Targets must use the trailing-slash convention. Never point an unrelated URL at the homepage. Evidence: live WordPress crawl and REST API enumeration (see docs/migration-redirects.md).",
+  "paths": [
+    {
+      "from": "/quote/",
+      "to": "/contact/",
+      "why": "Broken quote link on the old site (404 there); /contact/ has the free-estimate request form"
+    },
+    {
+      "from": "/services-2/",
+      "to": "/services/",
+      "why": "WordPress 'Services' nav page; /services/ is the new hub"
+    },
+    {
+      "from": "/portfolio/previous-projects/",
+      "to": "/portfolio/",
+      "why": "WP lsvr_project single entry; /portfolio/ is the new gallery"
+    },
+    {
+      "from": "/galleries/previous-projects/",
+      "to": "/portfolio/",
+      "why": "WP lsvr_gallery single entry"
+    },
+    {
+      "from": "/galleries/",
+      "to": "/portfolio/",
+      "why": "WP gallery archive"
+    },
+    {
+      "from": "/people/christian-fernandez/",
+      "to": "/about/",
+      "why": "WP lsvr_person single entry (owner profile); About page covers the owner"
+    },
+    {
+      "from": "/people/",
+      "to": "/about/",
+      "why": "WP people archive"
+    },
+    {
+      "from": "/services/deck-restoration/",
+      "to": "/services/deck-restoration-staining/",
+      "why": "WP old-slug redirect already live on WordPress; preserved"
+    },
+    {
+      "from": "/home/",
+      "to": "/",
+      "why": "WP 301s /home/ to the homepage today"
+    },
+    {
+      "from": "/index.php",
+      "to": "/",
+      "why": "WP 301s /index.php to the homepage today"
+    },
+    {
+      "from": "/wp-sitemap.xml",
+      "to": "/sitemap.xml",
+      "why": "WP 301s this to /sitemap.xml today"
+    },
+    {
+      "from": "/sitemap_index.xml",
+      "to": "/sitemap.xml",
+      "why": "WP 301s this to /sitemap.xml today"
+    }
+  ],
+  "wpIds": {
+    "_readme": "Applied only to '/' when the query string has p=ID or page_id=ID, mirroring WordPress's own ?p=ID canonical redirect. IDs verified against the live site.",
+    "24": "/",
+    "18": "/about/",
+    "19": "/contact/",
+    "20": "/portfolio/",
+    "21": "/service-area/",
+    "460": "/services/",
+    "137": "/services/commercial-painting/",
+    "139": "/services/residential-painting/",
+    "141": "/services/pressure-washing/",
+    "143": "/services/deck-restoration-staining/",
+    "157": "/portfolio/",
+    "175": "/portfolio/",
+    "441": "/about/"
+  }
+}

@@ -32,7 +32,7 @@ if (/\/maps\/search\//.test(cfg.business.googleReviewsUrl ?? ""))
   );
 if (cfg.business.contractorRegistration)
   notes.push(
-    `business.contractorRegistration (${cfg.business.contractorRegistration}) is client-confirmed but NOT independently verified. Check it against the Pennsylvania Attorney General's home improvement contractor registry before production launch. It is a registration, not a trade licence: never write "licensed".`,
+    `business.contractorRegistration (${cfg.business.contractorRegistration}) is client-confirmed but NOT independently verified. Verify it before production launch with the registration certificate or the Pennsylvania Attorney General's Home Improvement Contractor Registration office (the online search is bot-protected and has been affected by an outage). It is a registration, not a trade licence: never write "licensed".`,
   );
 if (cfg.business.insurance?.insured)
   notes.push(
@@ -70,6 +70,44 @@ for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) 
   const text = readFileSync(file, "utf8");
   for (const bad of FORBIDDEN)
     if (text.includes(bad)) problems.push(`${relative(root, file)} contains "${bad}"`);
+}
+
+// ── Legacy redirect map (src/config/redirects.json) ──────────────────────────
+// Every target must be a real canonical page (or /sitemap.xml); no source may also be a target
+// (that would be a redirect chain); no duplicate sources; targets keep the trailing slash.
+{
+  const redirects = JSON.parse(readFileSync(join(root, "src/config/redirects.json"), "utf8"));
+  const servicePaths = [
+    ...readFileSync(join(root, "src/lib/services-data.ts"), "utf8").matchAll(
+      /^\s+path: "(\/services\/[a-z-]+\/)",$/gm,
+    ),
+  ].map((m) => m[1]);
+  const canonical = new Set([
+    "/",
+    "/services/",
+    "/about/",
+    "/contact/",
+    "/service-area/",
+    "/portfolio/",
+    ...servicePaths,
+  ]);
+  const valid = (t) => canonical.has(t) || t === "/sitemap.xml";
+  const froms = new Set();
+  for (const { from, to } of redirects.paths) {
+    if (froms.has(from)) problems.push(`redirects.json: duplicate source ${from}`);
+    froms.add(from);
+    if (!valid(to)) problems.push(`redirects.json: ${from} -> ${to} is not a canonical page`);
+    if (canonical.has(from))
+      problems.push(`redirects.json: ${from} is a live page, not a legacy URL`);
+  }
+  for (const { from, to } of redirects.paths)
+    if (froms.has(to)) problems.push(`redirects.json: chain ${from} -> ${to} -> ...`);
+  for (const [id, to] of Object.entries(redirects.wpIds))
+    if (/^\d+$/.test(id) && !valid(to))
+      problems.push(`redirects.json: ?p=${id} -> ${to} is not a canonical page`);
+  notes.push(
+    `redirects.json: ${redirects.paths.length} path redirects + ${Object.keys(redirects.wpIds).filter((k) => /^\d+$/.test(k)).length} WordPress ?p=ID redirects validated (no chains, all targets are canonical pages)`,
+  );
 }
 
 for (const n of notes) console.log(`  note: ${n}`);

@@ -172,6 +172,8 @@ export const siteConfigSchema = z.object({
       title: optionalText,
       description: optionalText,
       ogImage: optionalText,
+      // Google Search Console HTML-tag verification token (public by design). Kept from the WordPress site.
+      googleSiteVerification: optionalText,
       locale: z.string().default("en_US"),
     })
     .default({}),

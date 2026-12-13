@@ -23,7 +23,13 @@ export type EstimateValues = {
 export type SubmitResult =
   { status: "success" } | { status: "demo" } | { status: "error"; message: string };
 
-const { provider, formspreeId, webhookUrl } = siteConfig.form;
+// VITE_FORMSPREE_ID (build-time, set only in the Vercel Production environment once Formspree has
+// confirmed the recipient) switches the form to Formspree without a code change. With it unset the
+// form stays on whatever site.config.json says ("demo": never reports success).
+const envFormspreeId = (import.meta.env["VITE_FORMSPREE_ID"] as string | undefined)?.trim() ?? "";
+const webhookUrl = siteConfig.form.webhookUrl;
+const provider = envFormspreeId ? "formspree" : siteConfig.form.provider;
+const formspreeId = envFormspreeId || siteConfig.form.formspreeId;
 
 function providerConfigured() {
   if (provider === "formspree") return /^[A-Za-z0-9_-]+$/.test(formspreeId);

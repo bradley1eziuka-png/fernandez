@@ -81,6 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: HOME_TITLE },
       { name: "description", content: HOME_DESCRIPTION },
       { name: "author", content: BUSINESS_NAME },
+      // Existing Google Search Console HTML-tag verification, carried over from the WordPress site.
+      ...(siteConfig.seo.googleSiteVerification
+        ? [{ name: "google-site-verification", content: siteConfig.seo.googleSiteVerification }]
+        : []),
       // Fails safe: noindex everywhere unless VITE_ALLOW_INDEXING=true (see lib/indexing.ts).
       ...(ALLOW_INDEXING ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
       { name: "theme-color", content: siteConfig.branding.colors.primary ?? "#142337" },

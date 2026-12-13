@@ -1,6 +1,6 @@
 # Migration inventory — fernandezhomerepair.com (Phase 1, DRAFT)
 
-Nothing here is final. No redirects are implemented. Source: pre-migration audit of the live WordPress site (IONOS).
+Superseded for redirects by `docs/migration-redirects.md` (implemented, evidence-based) and `docs/launch-runbook.md`. Source: pre-migration audit of the live WordPress site (IONOS).
 
 ## Content URLs (preserved, trailing slash)
 | Live URL | New route | Status |
@@ -19,14 +19,8 @@ Nothing here is final. No redirects are implemented. Source: pre-migration audit
 | /services/deck-restoration-staining/ | same | built (client confirmed deck restoration and staining as active services). Exact WordPress path preserved; one consolidated page, no separate deck-restoration or deck-staining pages |
 | /services/gutter-cleaning/ | same | NEW path, built (client confirmed gutter cleaning). Not known to exist on WordPress; check the live site and any old gutter URLs before launch |
 
-## Proposed redirects (NOT final, NOT implemented — need approval)
-- /services-2/ → /services/
-- /portfolio/previous-projects/ → /portfolio/
-- /galleries/previous-projects/ → /portfolio/
-- /people/christian-fernandez/ → /about/
-- /quote → /contact/
-- Non-slash → slash: use 301/308 via Vercel config (dev server currently returns 307).
-- Do NOT redirect unrelated URLs to home.
+## Redirects
+Implemented in the migration phase from `src/config/redirects.json`. `/quote` is redirected to `/contact/` (it was a broken link on the old site). See `docs/migration-redirects.md`.
 
 ## Also in the inventory (decide in Phase 2)
 - WordPress `?p=` URLs, sitemap aliases, feed and xmlrpc endpoints found in the audit.
@@ -53,3 +47,7 @@ Nothing here is final. No redirects are implemented. Source: pre-migration audit
 - New URL: /services/gutter-cleaning/. The deck page now exists at its WordPress path, /services/deck-restoration-staining/.
 - Sitemap (production indexing only): 15 URLs (13 before + 2).
 - Still no redirects implemented. Before launch, confirm that no other WordPress URLs relate to the deck or gutter services (e.g. a gutter page under a different slug, or a separate deck-staining page) and map each to a 200 page or an approved 301.
+
+## Migration phase additions
+- The live site also has `/services/` and four service pages that were NOT in its sitemap; `/galleries/`, `/people/` archives and WordPress `?p=ID` URLs exist too. All mapped in `docs/migration-redirects.md`.
+- The live homepage carries a Google Search Console meta verification tag (kept in config).
