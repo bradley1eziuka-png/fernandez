@@ -15,7 +15,7 @@ export function Faq() {
         <SectionHeading
           eyebrow="Questions & Answers"
           title="Frequently Asked Questions"
-          description="Quick answers about our services, where we work and how to request an estimate."
+          description="Quick answers about our services, where we work and how to request a free estimate."
         />
 
         <Accordion type="single" collapsible className="mt-12 space-y-4">

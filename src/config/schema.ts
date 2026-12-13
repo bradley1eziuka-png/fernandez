@@ -13,6 +13,8 @@ export const SERVICE_KEYS = [
   "pressureWashing",
   "drywallRepair",
   "ceilingTexturing",
+  "deckRestoration",
+  "gutterCleaning",
 ] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 
@@ -54,6 +56,24 @@ export const siteConfigSchema = z.object({
     // Only list areas the business confirmed. Empty = nothing is shown.
     serviceAreas: z.array(z.string()).default([]),
     hours: z.array(hoursRow).default([]),
+    // Client-confirmed (Chris, direct). "Available 24/7" is availability to be reached,
+    // NOT a promise of emergency service, immediate dispatch or round-the-clock on-site work.
+    available247: z.boolean().default(false),
+    // Year the business was established. Display as "Established in YYYY" / "since YYYY",
+    // never as a computed number of years.
+    foundingYear: z.number().int().min(1900).optional(),
+    // Pennsylvania Home Improvement Contractor Registration number. A registration, NOT a
+    // trade licence: never call it "licensed". Verify independently before launch.
+    contractorRegistration: optionalText,
+    // Insurance facts exactly as confirmed. No coverage amounts, bonding or certificates.
+    insurance: z
+      .object({
+        insured: z.boolean().default(false),
+        carrier: optionalText,
+        workersCompensation: z.boolean().default(false),
+      })
+      .default({ insured: false, carrier: "", workersCompensation: false }),
+    freeEstimates: z.boolean().default(false),
     social: z
       .object({
         facebook: optionalText,

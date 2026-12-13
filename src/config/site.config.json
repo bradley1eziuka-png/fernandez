@@ -29,7 +29,12 @@
       "Wattsburg, PA",
       "Edinboro, PA"
     ],
-    "hours": [],
+    "hours": [
+      {
+        "days": "Every day",
+        "hours": "Available 24/7"
+      }
+    ],
     "social": {
       "facebook": "https://www.facebook.com/fernandezhomerepair",
       "instagram": "",
@@ -37,7 +42,16 @@
       "yelp": "",
       "nextdoor": "",
       "youtube": ""
-    }
+    },
+    "available247": true,
+    "foundingYear": 2015,
+    "contractorRegistration": "PA130238",
+    "insurance": {
+      "insured": true,
+      "carrier": "Erie Insurance",
+      "workersCompensation": true
+    },
+    "freeEstimates": true
   },
   "branding": {
     "logo": {
@@ -64,7 +78,9 @@
       "residential",
       "commercial",
       "drywallRepair",
-      "ceilingTexturing"
+      "ceilingTexturing",
+      "deckRestoration",
+      "gutterCleaning"
     ],
     "overrides": {}
   },
@@ -77,15 +93,15 @@
     "about": {
       "eyebrow": "About Us",
       "title": "Your Local Painting Contractor in Erie, PA",
-      "body": "Christian Fernandez worked in the trades for years, under and alongside contractors in the Pittsburgh area, before relocating to Erie and starting his own business. That hands-on background is the foundation for how he runs every job today.\n\nFernandez Painting & Pressure Washing is locally owned and operated, working with Erie homeowners and business owners. In their Google reviews, customers often point to the professionalism of the crew and the pride they take in the finished result.",
+      "body": "Christian Fernandez worked in the trades for years, under and alongside contractors in the Pittsburgh area, before relocating to Erie and starting his own business. That hands-on background is the foundation for how he runs every job today.\n\nEstablished in 2015, Fernandez Painting & Pressure Washing is locally owned and operated, working with Erie homeowners and business owners. In their Google reviews, customers often point to the professionalism of the crew and the pride they take in the finished result.",
       "badgeTitle": "4.9 ★ on Google",
       "badgeText": "77 Google reviews"
     },
     "finalCta": {
       "title": "Ready to Start Your Painting Project?",
-      "body": "From refreshing your interior to transforming your exterior, Fernandez Painting & Pressure Washing is ready to help. Contact your local Erie painting contractor today to request an estimate."
+      "body": "From refreshing your interior to transforming your exterior, Fernandez Painting & Pressure Washing is ready to help. Contact your local Erie painting contractor today for a free estimate. We're available 24/7."
     },
-    "footerBlurb": "Locally owned and operated in Erie, PA. Interior and exterior painting, drywall repair, ceiling and wall texturing, and pressure washing.",
+    "footerBlurb": "Locally owned and operated in Erie, PA, and established in 2015. Painting, drywall repair, texturing, pressure washing, deck restoration and staining, and gutter cleaning.",
     "faqs": [
       {
         "q": "What painting services do you offer in Erie, PA?",
@@ -97,7 +113,19 @@
       },
       {
         "q": "Do you work with residential and commercial customers?",
-        "a": "Yes. We work with homeowners and with business owners, on interiors and exteriors alike. Commercial customers can mention their schedule when requesting an estimate so the work can be planned around it."
+        "a": "Yes. We work with homeowners and with business owners, on interiors and exteriors alike. Commercial customers can mention their schedule when requesting a free estimate so the work can be planned around it."
+      },
+      {
+        "q": "Are you insured?",
+        "a": "Yes. Fernandez Painting & Pressure Washing is insured through Erie Insurance and carries workers' compensation coverage. We are also registered as a Pennsylvania home improvement contractor (#PA130238)."
+      },
+      {
+        "q": "Do you offer free estimates?",
+        "a": "Yes, our estimates are free. Use the free estimate form at the top of this page or call (814) 812-1759. Tell us what you'd like done and where, and we'll follow up with next steps."
+      },
+      {
+        "q": "Are you available 24/7?",
+        "a": "Yes, we're available 24/7. Call (814) 812-1759 or send a request through the form whenever it suits you, and we'll follow up about your project."
       },
       {
         "q": "Can you repair damaged drywall before painting?",
@@ -112,12 +140,12 @@
         "a": "We pressure wash house siding, driveways, patios, decks and commercial building exteriors. Washing is also a common first step before exterior painting. See our [pressure washing](/services/pressure-washing/) page."
       },
       {
-        "q": "What areas around Erie do you serve?",
-        "a": "We're based in Erie and serve Fairview, Cambridge Springs, Girard, Millcreek, North East, Albion, Waterford, Wattsburg and Edinboro. If you're not sure we cover your address, call and ask. Our [service area](/service-area/) page has details."
+        "q": "Do you restore and stain decks or clean gutters?",
+        "a": "Yes. We offer [deck restoration and staining](/services/deck-restoration-staining/) and [gutter cleaning](/services/gutter-cleaning/) in addition to our painting and pressure washing services."
       },
       {
-        "q": "How do I request a painting estimate?",
-        "a": "Use the Request an Estimate form at the top of this page or call (814) 812-1759. Tell us what you'd like done and where, and we'll follow up with next steps."
+        "q": "What areas around Erie do you serve?",
+        "a": "We're based in Erie and serve Fairview, Cambridge Springs, Girard, Millcreek, North East, Albion, Waterford, Wattsburg and Edinboro. If you're not sure we cover your address, call and ask. Our [service area](/service-area/) page has details."
       }
     ],
     "testimonials": []
@@ -125,7 +153,7 @@
   "seo": {
     "siteUrl": "https://fernandezhomerepair.com",
     "title": "Painting Contractors in Erie, PA | Fernandez Painting",
-    "description": "Trusted painting contractors in Erie, PA. Fernandez provides interior and exterior painting, drywall repair and pressure washing. Rated 4.9 stars on Google. Request an estimate.",
+    "description": "Trusted painting contractors in Erie, PA. Interior and exterior painting, drywall repair and pressure washing. Insured and rated 4.9 on Google. Free estimates.",
     "ogImage": "/images/og-home.jpg",
     "locale": "en_US"
   },

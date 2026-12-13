@@ -29,7 +29,7 @@ export function Trust() {
           </div>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
-              Request an Estimate
+              Get a Free Estimate
               <ArrowRight className="size-4" />
             </a>
             <a

@@ -19,14 +19,20 @@ export function ProjectCard({
   headingLevel: H = "h3",
   sizes,
   className,
+  showService = true,
+  equalWidth = false,
 }: {
   project: Project;
   headingLevel?: "h2" | "h3" | "h4";
   sizes: string;
   className?: string;
+  // false on the service page that the link would point back to.
+  showService?: boolean;
+  // true: ignore layout="wide" so every card in a grid is the same width.
+  equalWidth?: boolean;
 }) {
   const count = project.stages.length;
-  const wide = project.layout === "wide";
+  const wide = project.layout === "wide" && !equalWidth;
   return (
     <article
       className={cn(
@@ -74,7 +80,7 @@ export function ProjectCard({
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {project.description}
         </p>
-        {project.service && (
+        {showService && project.service && (
           <a
             href={project.service.path}
             className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"

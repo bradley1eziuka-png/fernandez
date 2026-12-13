@@ -3,9 +3,9 @@ import { SectionHeading } from "./section-heading";
 const STEPS = [
   {
     number: "01",
-    title: "Request an Estimate",
+    title: "Request a Free Estimate",
     description:
-      "Fill out the form or call (814) 812-1759 and tell us what you'd like painted, repaired or cleaned.",
+      "Fill out the free estimate form or call (814) 812-1759 and tell us what you'd like painted, repaired or cleaned.",
   },
   {
     number: "02",

@@ -22,7 +22,7 @@ export type ProjectService = { label: string; path: string };
 export type Project = {
   id: string;
   title: string;
-  /** Omitted for work that isn't one of the listed services (e.g. decks). */
+  /** Links to the matching service page. Omitted when no service page applies. */
   service?: ProjectService;
   /** One sentence about the visible change only. */
   description: string;
@@ -38,6 +38,10 @@ const EXTERIOR: ProjectService = {
 const INTERIOR: ProjectService = {
   label: "Interior Painting",
   path: "/services/interior-painting/",
+};
+const DECK: ProjectService = {
+  label: "Deck Restoration & Staining",
+  path: "/services/deck-restoration-staining/",
 };
 const COMMERCIAL: ProjectService = {
   label: "Commercial Painting",
@@ -160,10 +164,11 @@ export const BARN: Project = {
   stages: [before(PHOTOS.barnBefore), after(PHOTOS.barnAfter)],
 };
 
-// Decks: shown as examples of previous work. No deck service is listed or linked.
+// Decks: examples of previous work, linked to the deck restoration & staining service page.
 export const DECK_1: Project = {
   id: "D-01",
   title: "Deck Color Transformation",
+  service: DECK,
   description: "A weathered brown deck, steps, and railings were finished in gray.",
   stages: [before(PHOTOS.deck1Before), after(PHOTOS.deck1After)],
 };
@@ -171,6 +176,7 @@ export const DECK_1: Project = {
 export const DECK_2: Project = {
   id: "D-02",
   title: "Backyard Deck Transformation",
+  service: DECK,
   description: "Bare, weathered deck boards were finished in gray.",
   layout: "wide",
   stages: [before(PHOTOS.deck2Before), after(PHOTOS.deck2After)],
@@ -179,6 +185,7 @@ export const DECK_2: Project = {
 export const DECK_3: Project = {
   id: "D-03",
   title: "Deck Painting Transformation",
+  service: DECK,
   description:
     "A weathered deck, with the siding taped and drop cloths down, was painted a deep burgundy.",
   stages: [before(PHOTOS.deck3Before), after(PHOTOS.deck3After)],
@@ -187,6 +194,7 @@ export const DECK_3: Project = {
 export const DECK_4: Project = {
   id: "D-04",
   title: "Deck Color Change",
+  service: DECK,
   description: "A wood deck with work underway was finished in bold red with matching railings.",
   stages: [progress(PHOTOS.deck4Before, "Work underway"), after(PHOTOS.deck4After)],
 };

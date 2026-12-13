@@ -2,12 +2,16 @@ import { Mail, MapPin, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config";
 import {
+  AVAILABLE_247,
   BUSINESS_EMAIL,
   BUSINESS_NAME,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
+  CONTRACTOR_REGISTRATION,
   COPY,
+  INSURANCE,
   LOGO,
+  REGISTRATION_LABEL,
   SERVICE_AREA_NAMES,
 } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
@@ -43,7 +47,15 @@ function ContactDetails() {
     .join(address.street ? ", " : " ")
     .trim();
   const socials = Object.entries(social).filter(([, url]) => url);
-  if (!BUSINESS_EMAIL && !addressLine && !hours.length && !serviceAreas.length && !socials.length)
+  if (
+    !BUSINESS_EMAIL &&
+    !addressLine &&
+    !hours.length &&
+    !AVAILABLE_247 &&
+    !CONTRACTOR_REGISTRATION &&
+    !serviceAreas.length &&
+    !socials.length
+  )
     return null;
   return (
     <div className="mt-6 space-y-3 text-sm text-white/70">
@@ -68,14 +80,31 @@ function ContactDetails() {
           {SERVICE_AREA_NAMES.join(", ")}, PA
         </p>
       )}
-      {hours.length > 0 && (
-        <ul className="space-y-0.5">
-          {hours.map((row) => (
-            <li key={row.days}>
-              <span className="font-semibold text-white/85">{row.days}:</span> {row.hours}
-            </li>
-          ))}
-        </ul>
+      {AVAILABLE_247 ? (
+        <p>
+          <span className="font-semibold text-white/85">Hours:</span> Available 24/7
+        </p>
+      ) : (
+        hours.length > 0 && (
+          <ul className="space-y-0.5">
+            {hours.map((row) => (
+              <li key={row.days}>
+                <span className="font-semibold text-white/85">{row.days}:</span> {row.hours}
+              </li>
+            ))}
+          </ul>
+        )
+      )}
+      {INSURANCE.insured && (
+        <p>Insured{INSURANCE.workersCompensation ? ", with workers' compensation coverage" : ""}</p>
+      )}
+      {CONTRACTOR_REGISTRATION && (
+        <p>
+          {REGISTRATION_LABEL}{" "}
+          <span className="whitespace-nowrap font-semibold text-white/85">
+            #{CONTRACTOR_REGISTRATION}
+          </span>
+        </p>
       )}
       {socials.length > 0 && (
         <p className="flex flex-wrap gap-x-4 gap-y-1">
@@ -163,7 +192,7 @@ export function Footer() {
                   href="/#estimate"
                   className="text-sm text-white/75 transition-colors hover:text-accent"
                 >
-                  Request an Estimate
+                  Get a Free Estimate
                 </a>
               </li>
             </ul>

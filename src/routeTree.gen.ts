@@ -17,8 +17,10 @@ import { Route as ServiceAreaRouteImport } from './routes/service-area'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCeilingWallTexturingRouteImport } from './routes/services.ceiling-wall-texturing'
 import { Route as ServicesCommercialPaintingRouteImport } from './routes/services.commercial-painting'
+import { Route as ServicesDeckRestorationStainingRouteImport } from './routes/services.deck-restoration-staining'
 import { Route as ServicesDrywallRepairRouteImport } from './routes/services.drywall-repair'
 import { Route as ServicesExteriorPaintingRouteImport } from './routes/services.exterior-painting'
+import { Route as ServicesGutterCleaningRouteImport } from './routes/services.gutter-cleaning'
 import { Route as ServicesInteriorPaintingRouteImport } from './routes/services.interior-painting'
 import { Route as ServicesPressureWashingRouteImport } from './routes/services.pressure-washing'
 import { Route as ServicesResidentialPaintingRouteImport } from './routes/services.residential-painting'
@@ -65,6 +67,12 @@ const ServicesCommercialPaintingRoute =
     path: '/services/commercial-painting',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesDeckRestorationStainingRoute =
+  ServicesDeckRestorationStainingRouteImport.update({
+    id: '/services/deck-restoration-staining',
+    path: '/services/deck-restoration-staining',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesDrywallRepairRoute = ServicesDrywallRepairRouteImport.update({
   id: '/services/drywall-repair',
   path: '/services/drywall-repair',
@@ -76,6 +84,11 @@ const ServicesExteriorPaintingRoute =
     path: '/services/exterior-painting',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesGutterCleaningRoute = ServicesGutterCleaningRouteImport.update({
+  id: '/services/gutter-cleaning',
+  path: '/services/gutter-cleaning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesInteriorPaintingRoute =
   ServicesInteriorPaintingRouteImport.update({
     id: '/services/interior-painting',
@@ -102,8 +115,10 @@ export interface FileRoutesByFullPath {
   '/service-area': typeof ServiceAreaRoute
   '/services/ceiling-wall-texturing': typeof ServicesCeilingWallTexturingRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
+  '/services/deck-restoration-staining': typeof ServicesDeckRestorationStainingRoute
   '/services/drywall-repair': typeof ServicesDrywallRepairRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
+  '/services/gutter-cleaning': typeof ServicesGutterCleaningRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/pressure-washing': typeof ServicesPressureWashingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
@@ -117,8 +132,10 @@ export interface FileRoutesByTo {
   '/service-area': typeof ServiceAreaRoute
   '/services/ceiling-wall-texturing': typeof ServicesCeilingWallTexturingRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
+  '/services/deck-restoration-staining': typeof ServicesDeckRestorationStainingRoute
   '/services/drywall-repair': typeof ServicesDrywallRepairRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
+  '/services/gutter-cleaning': typeof ServicesGutterCleaningRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/pressure-washing': typeof ServicesPressureWashingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
@@ -133,8 +150,10 @@ export interface FileRoutesById {
   '/service-area': typeof ServiceAreaRoute
   '/services/ceiling-wall-texturing': typeof ServicesCeilingWallTexturingRoute
   '/services/commercial-painting': typeof ServicesCommercialPaintingRoute
+  '/services/deck-restoration-staining': typeof ServicesDeckRestorationStainingRoute
   '/services/drywall-repair': typeof ServicesDrywallRepairRoute
   '/services/exterior-painting': typeof ServicesExteriorPaintingRoute
+  '/services/gutter-cleaning': typeof ServicesGutterCleaningRoute
   '/services/interior-painting': typeof ServicesInteriorPaintingRoute
   '/services/pressure-washing': typeof ServicesPressureWashingRoute
   '/services/residential-painting': typeof ServicesResidentialPaintingRoute
@@ -150,8 +169,10 @@ export interface FileRouteTypes {
     | '/service-area'
     | '/services/ceiling-wall-texturing'
     | '/services/commercial-painting'
+    | '/services/deck-restoration-staining'
     | '/services/drywall-repair'
     | '/services/exterior-painting'
+    | '/services/gutter-cleaning'
     | '/services/interior-painting'
     | '/services/pressure-washing'
     | '/services/residential-painting'
@@ -165,8 +186,10 @@ export interface FileRouteTypes {
     | '/service-area'
     | '/services/ceiling-wall-texturing'
     | '/services/commercial-painting'
+    | '/services/deck-restoration-staining'
     | '/services/drywall-repair'
     | '/services/exterior-painting'
+    | '/services/gutter-cleaning'
     | '/services/interior-painting'
     | '/services/pressure-washing'
     | '/services/residential-painting'
@@ -180,8 +203,10 @@ export interface FileRouteTypes {
     | '/service-area'
     | '/services/ceiling-wall-texturing'
     | '/services/commercial-painting'
+    | '/services/deck-restoration-staining'
     | '/services/drywall-repair'
     | '/services/exterior-painting'
+    | '/services/gutter-cleaning'
     | '/services/interior-painting'
     | '/services/pressure-washing'
     | '/services/residential-painting'
@@ -196,8 +221,10 @@ export interface RootRouteChildren {
   ServiceAreaRoute: typeof ServiceAreaRoute
   ServicesCeilingWallTexturingRoute: typeof ServicesCeilingWallTexturingRoute
   ServicesCommercialPaintingRoute: typeof ServicesCommercialPaintingRoute
+  ServicesDeckRestorationStainingRoute: typeof ServicesDeckRestorationStainingRoute
   ServicesDrywallRepairRoute: typeof ServicesDrywallRepairRoute
   ServicesExteriorPaintingRoute: typeof ServicesExteriorPaintingRoute
+  ServicesGutterCleaningRoute: typeof ServicesGutterCleaningRoute
   ServicesInteriorPaintingRoute: typeof ServicesInteriorPaintingRoute
   ServicesPressureWashingRoute: typeof ServicesPressureWashingRoute
   ServicesResidentialPaintingRoute: typeof ServicesResidentialPaintingRoute
@@ -262,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCommercialPaintingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/deck-restoration-staining': {
+      id: '/services/deck-restoration-staining'
+      path: '/services/deck-restoration-staining'
+      fullPath: '/services/deck-restoration-staining'
+      preLoaderRoute: typeof ServicesDeckRestorationStainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/drywall-repair': {
       id: '/services/drywall-repair'
       path: '/services/drywall-repair'
@@ -274,6 +308,13 @@ declare module '@tanstack/react-router' {
       path: '/services/exterior-painting'
       fullPath: '/services/exterior-painting'
       preLoaderRoute: typeof ServicesExteriorPaintingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/gutter-cleaning': {
+      id: '/services/gutter-cleaning'
+      path: '/services/gutter-cleaning'
+      fullPath: '/services/gutter-cleaning'
+      preLoaderRoute: typeof ServicesGutterCleaningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/interior-painting': {
@@ -308,8 +349,10 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceAreaRoute: ServiceAreaRoute,
   ServicesCeilingWallTexturingRoute: ServicesCeilingWallTexturingRoute,
   ServicesCommercialPaintingRoute: ServicesCommercialPaintingRoute,
+  ServicesDeckRestorationStainingRoute: ServicesDeckRestorationStainingRoute,
   ServicesDrywallRepairRoute: ServicesDrywallRepairRoute,
   ServicesExteriorPaintingRoute: ServicesExteriorPaintingRoute,
+  ServicesGutterCleaningRoute: ServicesGutterCleaningRoute,
   ServicesInteriorPaintingRoute: ServicesInteriorPaintingRoute,
   ServicesPressureWashingRoute: ServicesPressureWashingRoute,
   ServicesResidentialPaintingRoute: ServicesResidentialPaintingRoute,

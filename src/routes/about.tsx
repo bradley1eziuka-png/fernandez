@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarCheck, FileCheck2, ShieldCheck } from "lucide-react";
 
 import { SiteLayout } from "@/components/painting/site-layout";
 import { PageHeader } from "@/components/painting/page-header";
@@ -10,7 +10,15 @@ import { ctaButton } from "@/components/painting/buttons";
 import { GOOGLE_REVIEWS } from "@/config/reviews";
 import { PHOTOS } from "@/lib/photos";
 import { SERVICE_LIST } from "@/lib/services-data";
-import { BUSINESS_NAME, GOOGLE_RATING, GOOGLE_REVIEWS_URL } from "@/lib/site-config";
+import {
+  BUSINESS_NAME,
+  CONTRACTOR_REGISTRATION,
+  FOUNDING_YEAR,
+  GOOGLE_RATING,
+  GOOGLE_REVIEWS_URL,
+  INSURANCE,
+  REGISTRATION_LABEL,
+} from "@/lib/site-config";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
@@ -18,7 +26,7 @@ export const Route = createFileRoute("/about")({
     pageHead({
       title: `About ${BUSINESS_NAME} | Erie, PA`,
       description:
-        "Meet Christian Fernandez, the owner behind Fernandez Painting & Pressure Washing: a locally owned Erie, PA painter with years of hands-on trade experience.",
+        "Meet Christian Fernandez, owner of Fernandez Painting & Pressure Washing. Established in 2015, insured and locally owned in Erie, PA.",
       path: "/about/",
       image: PHOTOS.about.src,
     }),
@@ -36,7 +44,7 @@ function AboutPage() {
       <PageHeader
         eyebrow="About Us"
         title={`About ${BUSINESS_NAME}`}
-        description="A locally owned and operated painting and pressure washing business in Erie, PA, run by Christian Fernandez."
+        description="A locally owned and operated painting and pressure washing business in Erie, PA, run by Christian Fernandez and serving customers since 2015."
         cta={false}
       />
 
@@ -63,9 +71,17 @@ function AboutPage() {
                 how a job should leave a property.
               </p>
               <p>
-                He later relocated to Erie, PA, and started his own business. Fernandez Painting &
-                Pressure Washing is locally owned and operated, serving residential and commercial
-                customers in Erie and the surrounding communities.
+                He later relocated to Erie, PA, and started his own business. Established in{" "}
+                {FOUNDING_YEAR}, Fernandez Painting & Pressure Washing is locally owned and
+                operated, serving residential and commercial customers in Erie and the surrounding
+                communities.
+              </p>
+              <p>
+                Working in one community for years builds local knowledge: the homes, the weather
+                and what it does to paint, decks and exteriors around Erie. That experience, and a
+                commitment to quality workmanship, shapes every job, from interior painting and
+                drywall repair to pressure washing, deck restoration and staining, and gutter
+                cleaning.
               </p>
             </div>
           </div>
@@ -73,6 +89,50 @@ function AboutPage() {
       </section>
 
       <section className="section-pad bg-secondary/40">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHeading
+            eyebrow="Insured & Registered"
+            title="What You Should Know Before You Hire"
+            description="The basics, stated plainly, for homeowners and commercial property owners."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
+            {[
+              {
+                icon: CalendarCheck,
+                title: `Serving customers since ${FOUNDING_YEAR}`,
+                text: "Established in Erie, with residential and commercial customers across the area.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Insured, with workers' compensation",
+                text: `Insured through ${INSURANCE.carrier}, and carrying workers' compensation coverage.`,
+              },
+              {
+                icon: FileCheck2,
+                title: "Registered in Pennsylvania",
+                text: `${REGISTRATION_LABEL} #${CONTRACTOR_REGISTRATION}.`,
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+              >
+                <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
+                  <item.icon className="size-6" />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-primary">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-background">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Reputation"
@@ -118,7 +178,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="section-pad bg-background">
+      <section className="section-pad bg-secondary/40">
         <div className="mx-auto max-w-4xl px-6">
           <SectionHeading
             eyebrow="Explore"
@@ -160,7 +220,7 @@ function AboutPage() {
 
       <FinalCta
         title="Let's Talk About Your Project"
-        body="Tell us what you'd like painted, repaired or cleaned. We'll follow up to discuss the work and your estimate."
+        body="Tell us what you'd like painted, repaired or cleaned. Estimates are free, and we're available 24/7. We'll follow up to discuss the work."
       />
     </SiteLayout>
   );

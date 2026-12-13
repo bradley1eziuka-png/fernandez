@@ -1,10 +1,27 @@
 import { ArrowRight, Phone, Star } from "lucide-react";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY, GOOGLE_RATING } from "@/lib/site-config";
+import {
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+  COPY,
+  FOUNDING_YEAR,
+  FREE_ESTIMATES,
+  GOOGLE_RATING,
+  INSURANCE,
+} from "@/lib/site-config";
 import { PHOTOS } from "@/lib/photos";
 import { PhotoImg } from "./photo";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
+
+// One quiet line under the rating: the strongest confirmed trust signals, not all of them.
+const HERO_TRUST = [
+  FREE_ESTIMATES && "Free estimates",
+  INSURANCE.insured && "Insured",
+  FOUNDING_YEAR && `Serving Erie since ${FOUNDING_YEAR}`,
+]
+  .filter(Boolean)
+  .join(" · ");
 
 // Two-column hero: business name + tagline + description + CTAs on the left,
 // premium estimate form card on the right. Stacks vertically on mobile in
@@ -42,7 +59,7 @@ export function Hero() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-                Request an Estimate
+                Get a Free Estimate
                 <ArrowRight className="size-4" />
               </a>
               <a
@@ -62,6 +79,7 @@ export function Hero() {
                 </span>
               </p>
             )}
+            {HERO_TRUST && <p className="mt-2 text-sm font-medium text-white/80">{HERO_TRUST}</p>}
           </div>
 
           {/* Right column ~40% — premium estimate form card */}

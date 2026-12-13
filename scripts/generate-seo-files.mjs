@@ -45,6 +45,8 @@ const SERVICE_PATHS = {
   pressureWashing: "pressure-washing",
   drywallRepair: "drywall-repair",
   ceilingTexturing: "ceiling-wall-texturing",
+  deckRestoration: "deck-restoration-staining",
+  gutterCleaning: "gutter-cleaning",
 };
 const STATIC_PAGES = ["/", "/services/", "/about/", "/contact/", "/service-area/", "/portfolio/"];
 // Placeholder / unfinished routes: never listed. (Empty now that /portfolio/ is built.)

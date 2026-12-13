@@ -16,6 +16,14 @@ export const OWNER = business.owner;
 export const GOOGLE_RATING = business.googleRating;
 export const GOOGLE_REVIEWS_URL = business.googleReviewsUrl;
 export const SERVICE_AREAS = business.serviceAreas;
+// Client-confirmed facts (see docs/confirmed-business-info.md). Edit site.config.json, not these.
+export const AVAILABLE_247 = business.available247;
+export const FOUNDING_YEAR = business.foundingYear;
+// Pennsylvania Home Improvement Contractor Registration: a registration, not a trade licence.
+export const CONTRACTOR_REGISTRATION = business.contractorRegistration;
+export const REGISTRATION_LABEL = "Pennsylvania Home Improvement Contractor Registration";
+export const INSURANCE = business.insurance;
+export const FREE_ESTIMATES = business.freeEstimates;
 // "Erie, PA" → "Erie" for places where the state is stated once for the whole list.
 export const SERVICE_AREA_NAMES = business.serviceAreas.map((a) => a.replace(/,\s*[A-Z]{2}$/, ""));
 

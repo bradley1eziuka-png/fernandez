@@ -88,6 +88,16 @@ const ALT: Record<PhotoKey, string> = {
     "The same home with light blue-gray siding, black shutters, a white garage door, and an orange front door",
 };
 
-export const PHOTOS = Object.fromEntries(
+const BASE = Object.fromEntries(
   (Object.keys(data) as PhotoKey[]).map((k) => [k, { ...data[k], alt: ALT[k] }]),
 ) as Record<PhotoKey, Photo>;
+
+export const PHOTOS = {
+  ...BASE,
+  // The finished gray deck from the deck-color project, used on its own as the deck service
+  // photo, so its alt text can't say "the same deck".
+  svcDeck: {
+    ...BASE.deck1After,
+    alt: "Wood deck with railings, steps, and white lattice finished in gray beside a light blue house",
+  },
+} satisfies Record<string, Photo>;

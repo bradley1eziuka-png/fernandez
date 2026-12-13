@@ -16,9 +16,9 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead({
-      title: "Painting Estimates in Erie, PA | Contact Fernandez Painting",
+      title: "Free Painting Estimates in Erie, PA | Contact Fernandez Painting",
       description:
-        "Request a painting estimate in Erie, PA. Call (814) 812-1759 or send a request to Fernandez for painting, drywall repair, texturing or pressure washing.",
+        "Request a free painting estimate in Erie, PA. Call (814) 812-1759, available 24/7, or send a request to Fernandez Painting & Pressure Washing.",
       path: "/contact/",
     }),
   component: ContactPage,
@@ -29,8 +29,8 @@ function ContactPage() {
     <SiteLayout>
       <PageHeader
         eyebrow="Contact"
-        title="Request a Painting Estimate in Erie, PA"
-        description="Call, email or send a request to Fernandez Painting & Pressure Washing. Tell us about your project and we'll follow up to talk through the details."
+        title="Request a Free Painting Estimate in Erie, PA"
+        description="Estimates are free. Call, email or send a request to Fernandez Painting & Pressure Washing, available 24/7. Tell us about your project and we'll follow up to talk through the details."
         cta={false}
       />
       <section className="section-pad bg-background">
@@ -80,7 +80,7 @@ function ContactPage() {
             </h2>
             <ul className="mt-5 space-y-3 text-base leading-relaxed text-muted-foreground">
               {[
-                "What you'd like done: painting, drywall repair, texturing or pressure washing",
+                "What you'd like done: painting, drywall repair, texturing, pressure washing, deck restoration and staining, or gutter cleaning",
                 "Whether the work is inside, outside or both",
                 "Whether it's a home or a business, and which town",
                 "Anything you've noticed, such as peeling paint, cracks or stains",

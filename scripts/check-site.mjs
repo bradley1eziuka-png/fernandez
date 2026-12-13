@@ -30,6 +30,14 @@ if (/\/maps\/search\//.test(cfg.business.googleReviewsUrl ?? ""))
   notes.push(
     "business.googleReviewsUrl is a Google Maps SEARCH link (unverified). Replace it with the real Google Business Profile reviews link, and re-verify googleRating (4.9 / 77), before launch",
   );
+if (cfg.business.contractorRegistration)
+  notes.push(
+    `business.contractorRegistration (${cfg.business.contractorRegistration}) is client-confirmed but NOT independently verified. Check it against the Pennsylvania Attorney General's home improvement contractor registry before production launch. It is a registration, not a trade licence: never write "licensed".`,
+  );
+if (cfg.business.insurance?.insured)
+  notes.push(
+    "insurance (Erie Insurance, workers' compensation) is client-confirmed. Do not add coverage amounts, bonding or certificate-of-insurance claims without confirmation",
+  );
 if (!cfg.business.email) notes.push("business.email is empty — email is omitted from the footer");
 if (!cfg.branding.logo.src) notes.push("no logo set — the paintbrush mark is shown");
 if (cfg.content.testimonials.length === 0)

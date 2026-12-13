@@ -4,14 +4,17 @@ import { DEFAULT_CONTENT } from "@/config/defaults";
 import { siteConfig } from "@/config";
 import { ALLOW_INDEXING } from "./indexing";
 import {
+  AVAILABLE_247,
   BUSINESS_NAME,
   BUSINESS_PHONE_TEL,
+  CONTRACTOR_REGISTRATION,
+  FOUNDING_YEAR,
   LEGAL_NAME,
   LOCATION_LABEL,
   OWNER,
   SITE_URL,
 } from "./site-config";
-import { SERVICE_LIST } from "./services-data";
+import { SERVICE_LIST, type ServiceConfig } from "./services-data";
 import { IMAGES } from "./site-images";
 
 const { business, seo } = siteConfig;
@@ -33,6 +36,7 @@ export function pageHead({
   path,
   image,
   noindex = false,
+  jsonLd = [],
 }: {
   title: string;
   description: string;
@@ -41,6 +45,8 @@ export function pageHead({
   image?: string | undefined;
   // Per-page opt-out for unfinished pages. Never a site-wide switch.
   noindex?: boolean;
+  // Extra JSON-LD documents for this page (serialized with JSON.stringify).
+  jsonLd?: string[];
 }) {
   const ogImage = absolute(image || seo.ogImage || IMAGES.hero);
   const url = SITE_URL ? `${SITE_URL}${path}` : "";
@@ -63,13 +69,50 @@ export function pageHead({
       { name: "twitter:image", content: ogImage },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
+    ...(jsonLd.length > 0 && {
+      scripts: jsonLd.map((children) => ({ type: "application/ld+json", children })),
+    }),
   };
 }
 
+// Service + BreadcrumbList structured data for a service page. The provider points at the
+// sitewide HousePainter entity. No prices, ratings or offers are implied.
+export function serviceJsonLd(service: ServiceConfig): string[] {
+  const url = SITE_URL ? `${SITE_URL}${service.path}` : undefined;
+  const areas = business.serviceAreas.map((area) => ({
+    "@type": "City",
+    name: area.replace(/,\s*[A-Z]{2}$/, ""),
+    containedInPlace: { "@type": "State", name: "Pennsylvania" },
+  }));
+  const svc = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    ...(url && { url }),
+    provider: SITE_URL
+      ? { "@type": "HousePainter", "@id": `${SITE_URL}/#business` }
+      : { "@type": "HousePainter", name: BUSINESS_NAME },
+    ...(areas.length > 0 && { areaServed: areas }),
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: "Home", item: SITE_URL ? `${SITE_URL}/` : "/" },
+      { name: "Services", item: SITE_URL ? `${SITE_URL}/services/` : "/services/" },
+      { name: service.title, ...(url && { item: url }) },
+    ].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+  };
+  return [JSON.stringify(svc), JSON.stringify(crumbs)];
+}
+
 // schema.org HousePainter (a LocalBusiness subtype). Only fields the client
-// actually provided are emitted — nothing is invented. Deliberately no
-// aggregateRating/review markup, foundingDate, hours, or licence claims until
-// they are verified (and self-serving review markup is not wanted).
+// actually provided are emitted: nothing is invented. foundingDate, hours and
+// the PA registration identifier come from client-confirmed config values.
+// Deliberately no aggregateRating/review markup (self-serving review markup is
+// not wanted) and no "licence" property (the PA credential is a registration).
 export function localBusinessJsonLd() {
   const a = business.address;
   const hasAddress = Boolean(a.street || a.city || a.state || a.zip);
@@ -85,6 +128,22 @@ export function localBusinessJsonLd() {
     ...(SITE_URL && { url: `${SITE_URL}/` }),
     ...(LEGAL_NAME && { legalName: LEGAL_NAME }),
     ...(OWNER && { founder: { "@type": "Person", name: OWNER } }),
+    ...(FOUNDING_YEAR && { foundingDate: String(FOUNDING_YEAR) }),
+    ...(CONTRACTOR_REGISTRATION && {
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "Pennsylvania Home Improvement Contractor Registration",
+        value: CONTRACTOR_REGISTRATION,
+      },
+    }),
+    ...(AVAILABLE_247 && {
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    }),
     ...(business.email && { email: business.email }),
     ...(hasAddress && {
       address: {
@@ -97,7 +156,7 @@ export function localBusinessJsonLd() {
       },
     }),
     description:
-      "Interior and exterior painting, drywall repair, ceiling and wall texturing, and pressure washing for homes and businesses in Erie, PA and nearby communities.",
+      "Interior and exterior painting, drywall repair, ceiling and wall texturing, pressure washing, deck restoration and staining, and gutter cleaning for homes and businesses in Erie, PA and nearby communities.",
     ...(business.serviceAreas.length > 0 && {
       areaServed: business.serviceAreas.map((area) => ({
         "@type": "City",

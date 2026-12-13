@@ -12,7 +12,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-4xl px-6 text-center">
         <SectionHeading
           eyebrow="Contact"
-          title="Get in Touch for Your Estimate"
+          title="Get in Touch for Your Free Estimate"
           description="Use the form at the top of the page, call, or send an email. However you reach out, we'll be in touch about your project."
         />
 
@@ -28,7 +28,7 @@ export function ContactSection() {
             {BUSINESS_PHONE}
           </a>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Call and tell us about the rooms, surfaces or property you have in mind.
+            Available 24/7. Call and tell us about the rooms, surfaces or property you have in mind.
           </p>
         </div>
 

@@ -13,10 +13,39 @@ import { RichText } from "./rich-text";
 import { SERVICES, type ServiceConfig } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
+import { ProjectCard } from "./project-card";
 
 // Generates a complete service page from a single ServiceConfig so all five
 // service pages share one cohesive layout, voice, and visual system.
 export function ServicePage({ service }: { service: ServiceConfig }) {
+  const hasGallery = service.gallery.length > 0;
+  const hasProjects = Boolean(service.projects && service.projects.items.length > 0);
+  const introPhoto = service.introPhoto ?? (service.gallery[1] ?? service.gallery[0])?.photo;
+
+  // Section backgrounds. The original pages keep their approved pattern. Pages with
+  // "benefits" cards have more sections, so their backgrounds simply alternate.
+  const SEC = "bg-secondary/40";
+  const BG = "bg-background";
+  let prepBg = BG;
+  let galleryBg = SEC;
+  let relatedBg = hasGallery ? BG : SEC;
+  let faqBg = BG;
+  if (service.benefits) {
+    const order = [
+      "needs",
+      "benefits",
+      "prep",
+      ...(hasGallery || hasProjects ? ["gallery"] : []),
+      "related",
+      "faq",
+    ];
+    const bgAt = (name: string) => (order.indexOf(name) % 2 === 0 ? SEC : BG);
+    prepBg = bgAt("prep");
+    galleryBg = bgAt("gallery");
+    relatedBg = bgAt("related");
+    faqBg = bgAt("faq");
+  }
+
   return (
     <>
       {/* ── Service hero ─────────────────────────────────────────────── */}
@@ -49,7 +78,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+              Get a Free Estimate
               <ArrowRight className="size-4" />
             </a>
             <a
@@ -67,7 +96,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       <section className="section-pad bg-background">
         <div
           className={
-            service.gallery.length > 0
+            introPhoto
               ? "mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16"
               : "mx-auto max-w-3xl px-6"
           }
@@ -83,15 +112,15 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             </div>
             <div className="mt-8">
               <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
-                Request an Estimate
+                Get a Free Estimate
                 <ArrowRight className="size-4" />
               </a>
             </div>
           </div>
-          {service.gallery.length > 0 && (
+          {introPhoto && (
             <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
               <PhotoImg
-                photo={(service.gallery[1] ?? service.gallery[0])!.photo}
+                photo={introPhoto}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
@@ -129,8 +158,35 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
       </section>
 
+      {/* ── Benefits (optional) ──────────────────────────────────────── */}
+      {service.benefits && (
+        <section className="section-pad bg-background">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading eyebrow="Why It Matters" title={service.benefits.title} />
+            <div className="mt-14 grid gap-6 md:grid-cols-3 lg:gap-8">
+              {service.benefits.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_45px_-22px_rgba(0,0,0,0.25)]"
+                >
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
+                    <Check className="size-6" />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── Preparation & surfaces ───────────────────────────────────── */}
-      <section className="section-pad bg-background">
+      <section className={`section-pad ${prepBg}`}>
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <div>
             <SectionHeading align="left" eyebrow="Prep & Finish" title={service.prep.title} />
@@ -159,8 +215,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       </section>
 
       {/* ── Gallery (only when authentic photos exist for this service) ── */}
-      {service.gallery.length > 0 && (
-        <section className="section-pad bg-secondary/40">
+      {hasGallery && (
+        <section className={`section-pad ${galleryBg}`}>
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeading
               eyebrow="Gallery"
@@ -199,10 +255,42 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </section>
       )}
 
+      {/* ── Before & after projects (optional) ───────────────────────── */}
+      {hasProjects && service.projects && (
+        <section className={`section-pad ${galleryBg}`}>
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading
+              eyebrow="Before & After"
+              title={service.projects.title}
+              description={service.projects.description}
+            />
+            <div className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8">
+              {service.projects.items.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  equalWidth
+                  headingLevel="h3"
+                  sizes="(min-width: 1024px) 28rem, (min-width: 480px) 45vw, 100vw"
+                  showService={false}
+                />
+              ))}
+            </div>
+            <p className="mt-10 text-center">
+              <a
+                href="/portfolio/"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text underline-offset-4 hover:underline"
+              >
+                See more before-and-after projects in the full gallery
+                <ArrowRight className="size-3.5" />
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* ── Related services ─────────────────────────────────────────── */}
-      <section
-        className={`section-pad ${service.gallery.length > 0 ? "bg-background" : "bg-secondary/40"}`}
-      >
+      <section className={`section-pad ${relatedBg}`}>
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading eyebrow="Related Services" title={service.related.title} />
           <ul className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -233,12 +321,12 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      <section className="section-pad bg-background">
+      <section className={`section-pad ${faqBg}`}>
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
             title={`${service.title} Questions`}
-            description="Answers to common questions before you request an estimate."
+            description="Answers to common questions before you request a free estimate."
           />
           <Accordion type="single" collapsible className="mt-12 space-y-4">
             {service.faqs.map((faq, i) => (
@@ -286,7 +374,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+              Request Your Free Estimate
               <ArrowRight className="size-4" />
             </a>
             <a

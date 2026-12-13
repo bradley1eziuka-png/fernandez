@@ -21,7 +21,7 @@ export const Route = createFileRoute("/portfolio")({
     pageHead({
       title: "Erie Painting & Pressure Washing Projects | Fernandez",
       description:
-        "Browse before-and-after exterior painting, interior painting and pressure washing projects from Fernandez in Erie, PA. Request an estimate.",
+        "Browse before-and-after exterior painting, interior painting and pressure washing projects from Fernandez in Erie, PA. Free estimates.",
       path: "/portfolio/",
     }),
   component: PortfolioPage,
@@ -126,11 +126,11 @@ function PortfolioPage() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75">
             Tell us what you'd like painted, repaired or cleaned, and we'll follow up to discuss
-            your estimate.
+            your free estimate.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+              Get a Free Estimate
               <ArrowRight className="size-4" />
             </a>
             <a

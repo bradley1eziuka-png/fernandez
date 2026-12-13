@@ -80,9 +80,9 @@ Single `HousePainter` JSON-LD block in the root (`@id` `https://fernandezhomerep
 
 - Whether Christian answers calls / who "we" is in service copy (currently "we", and "Christian and his team" only where the reviews say it).
 - Whether the business is also known as "Fernandez Home Repair" (legal name is in the schema only, not in visible copy).
-- Roof washing, deck staining/restoration and gutter cleaning (not claimed anywhere).
+- Roof washing (not claimed anywhere). Deck restoration/staining and gutter cleaning are now built (see below).
 - Whether commercial work can be scheduled after hours (not claimed).
-- Years in business, licensing, insurance, warranties, pricing, free estimates, emergency availability: not stated anywhere.
+- Warranties, guarantees, pricing, coverage amounts, bonding, certifications, response times and emergency service: not stated anywhere. (Established 2015, PA registration, insurance, workers' compensation, free estimates and 24/7 availability were confirmed later; see docs/confirmed-business-info.md.)
 - Public street address: not shown.
 - Production form delivery: the estimate form is still inactive and shows a "please call" message after submit. This is a launch blocker for lead capture.
 
@@ -95,3 +95,11 @@ Single `HousePainter` JSON-LD block in the root (`@id` `https://fernandezhomerep
 - Per-project pages or deeper project write-ups only when real project details are confirmed.
 - City pages only if the client wants them and can supply unique, real local project content.
 - Alt-text pass if more photos are added; image-specific OG images per service.
+
+## Business-information phase: keyword map additions
+| Page | Path | Primary keyword | Distinct purpose |
+|---|---|---|---|
+| Deck restoration & staining | /services/deck-restoration-staining/ | deck restoration in Erie, PA / deck staining in Erie, PA | Weathered decks: signs, benefits, prep, before/after projects. One consolidated page (WordPress URL preserved) |
+| Gutter cleaning | /services/gutter-cleaning/ | gutter cleaning in Erie, PA | Clogged gutters: signs, drainage, Erie seasonal timing. No photography yet |
+
+Cannibalization controls: deck *washing* stays on /services/pressure-washing/ (links to the deck page for restoration and staining); gutter content never mentions repair, replacement or guards.

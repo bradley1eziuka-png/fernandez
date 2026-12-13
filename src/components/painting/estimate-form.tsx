@@ -77,10 +77,10 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
           Let's Get Started
         </span>
         <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-primary">
-          Request an Estimate
+          Request a Free Estimate
         </h2>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-          Tell us a little about your project, and we'll be in touch to discuss your estimate.
+          Tell us a little about your project, and we'll be in touch to discuss your free estimate.
         </p>
       </div>
 
@@ -93,7 +93,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             <Info className="size-8" />
           </span>
           <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-primary">
-            Please Call to Request Your Estimate
+            Please Call to Request Your Free Estimate
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
             Online requests aren't available just yet, so your message has not been sent. Please
@@ -123,7 +123,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             Thank You
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Your estimate request has been received. We'll follow up to learn more about your
+            Your free estimate request has been received. We'll follow up to learn more about your
             project.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
@@ -247,7 +247,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             disabled={status === "submitting"}
             className={ctaButton({ variant: "solid", size: "lg" }) + " w-full"}
           >
-            {status === "submitting" ? "Sending…" : "Request My Estimate"}
+            {status === "submitting" ? "Sending…" : "Request My Free Estimate"}
           </button>
 
           {status === "error" && (

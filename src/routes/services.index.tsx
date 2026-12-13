@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services/")({
     pageHead({
       title: "Painting & Pressure Washing Services in Erie, PA | Fernandez",
       description:
-        "Interior, exterior, residential and commercial painting, drywall repair, ceiling and wall texturing and pressure washing from Fernandez in Erie, PA.",
+        "Interior, exterior and commercial painting, drywall repair, texturing, pressure washing, deck restoration and gutter cleaning in Erie, PA. Free estimates.",
       path: "/services/",
     }),
   component: ServicesPage,
@@ -26,6 +26,8 @@ const GUIDE = [
   "Painting an office, storefront or other business property? See [commercial painting](/services/commercial-painting/).",
   "Cracks, holes or damaged walls? [Drywall repair](/services/drywall-repair/) gets the surface ready, and [ceiling and wall texturing](/services/ceiling-wall-texturing/) helps repairs blend in.",
   "Dirty siding, driveways, patios or decks? Look at [pressure washing](/services/pressure-washing/).",
+  "A weathered, faded or worn deck? See [deck restoration and staining](/services/deck-restoration-staining/).",
+  "Gutters packed with leaves and debris? See [gutter cleaning](/services/gutter-cleaning/).",
 ];
 
 function ServicesPage() {
@@ -34,7 +36,7 @@ function ServicesPage() {
       <PageHeader
         eyebrow="Our Services"
         title="Painting & Pressure Washing Services in Erie, PA"
-        description="Residential and commercial painting, repair and cleaning from a locally owned contractor serving Erie and the surrounding communities."
+        description="Residential and commercial painting, repair, deck restoration and cleaning from a locally owned, insured contractor serving Erie and the surrounding communities."
       />
       <section className="section-pad bg-background">
         <div className="mx-auto max-w-3xl px-6">
@@ -63,7 +65,7 @@ function ServicesPage() {
       />
       <FinalCta
         title="Not Sure Which Service Fits?"
-        body="Describe what you're seeing, whether peeling paint, damaged walls or a dirty exterior, and we'll help you figure out the right approach and provide an estimate."
+        body="Describe what you're seeing, whether peeling paint, damaged walls or a dirty exterior, and we'll help you figure out the right approach and provide a free estimate."
       />
     </SiteLayout>
   );

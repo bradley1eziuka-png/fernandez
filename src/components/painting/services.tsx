@@ -4,6 +4,7 @@ import {
   Droplets,
   Hammer,
   House,
+  CloudRain,
   Layers,
   PaintRoller,
   Paintbrush,
@@ -23,14 +24,59 @@ const ICONS: Record<ServiceConfig["key"], LucideIcon> = {
   pressureWashing: Droplets,
   drywallRepair: Hammer,
   ceilingTexturing: Layers,
+  deckRestoration: Paintbrush,
+  gutterCleaning: CloudRain,
 };
 
 // Homepage services grid. The first three enabled services (the client's
 // priority services) get the large cards; the rest follow in a second row.
 // A service without an authentic photo shows a branded icon panel instead of
 // an unrelated image.
-const PRIORITY = SERVICE_LIST.slice(0, 3);
-const MORE = SERVICE_LIST.slice(3);
+// Deck restoration & staining and gutter cleaning are secondary services: they get a slim
+// "also available" row so the three priority services stay the focus.
+const ALSO_KEYS: ServiceConfig["key"][] = ["deckRestoration", "gutterCleaning"];
+const ALSO = SERVICE_LIST.filter((s) => ALSO_KEYS.includes(s.key));
+const PRIORITY = SERVICE_LIST.filter((s) => !ALSO_KEYS.includes(s.key)).slice(0, 3);
+const MORE = SERVICE_LIST.filter((s) => !ALSO_KEYS.includes(s.key)).slice(3);
+
+function AlsoCard({ service }: { service: ServiceConfig }) {
+  const Icon = ICONS[service.key];
+  return (
+    <a
+      href={service.path}
+      className="group flex overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)]"
+    >
+      <div className="relative w-28 shrink-0 overflow-hidden sm:w-40">
+        {service.photo ? (
+          <PhotoImg
+            photo={service.photo}
+            sizes="160px"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div
+            className="flex h-full min-h-28 w-full items-center justify-center bg-linear-to-br from-primary to-navy-soft"
+            aria-hidden
+          >
+            <Icon className="size-10 text-accent" strokeWidth={1.5} />
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+        <h3 className="font-display text-lg font-semibold tracking-tight text-primary">
+          {service.title}
+        </h3>
+        <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-foreground">
+          {service.cardDescription}
+        </p>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text transition-all group-hover:gap-2.5">
+          Explore {service.title}
+          <ArrowRight className="size-4" />
+        </span>
+      </div>
+    </a>
+  );
+}
 
 function ServiceCard({ service, compact = false }: { service: ServiceConfig; compact?: boolean }) {
   const Icon = ICONS[service.key];
@@ -98,6 +144,18 @@ export function Services({
             {MORE.map((service) => (
               <ServiceCard key={service.slug} service={service} compact />
             ))}
+          </div>
+        )}
+        {ALSO.length > 0 && (
+          <div className="mt-10">
+            <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Also Available
+            </p>
+            <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+              {ALSO.map((service) => (
+                <AlsoCard key={service.slug} service={service} />
+              ))}
+            </div>
           </div>
         )}
       </div>

@@ -133,7 +133,7 @@ export function Header() {
               {BUSINESS_PHONE}
             </a>
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "sm" })}>
-              Request an Estimate
+              Get a Free Estimate
             </a>
           </div>
 
@@ -244,7 +244,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className={cn(ctaButton({ variant: "gold", size: "md" }), "mt-3 w-full")}
               >
-                Request an Estimate
+                Get a Free Estimate
               </a>
             </div>
           </div>

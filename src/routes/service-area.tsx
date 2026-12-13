@@ -14,7 +14,7 @@ export const Route = createFileRoute("/service-area")({
     pageHead({
       title: "Painting Services in Erie & Surrounding Areas | Fernandez",
       description:
-        "Fernandez Painting & Pressure Washing is based in Erie, PA and serves Millcreek, Fairview, Girard, North East, Edinboro, Waterford and nearby communities.",
+        "Fernandez Painting & Pressure Washing is based in Erie, PA and serves Millcreek, Fairview, Girard, North East, Edinboro and nearby communities. Free estimates.",
       path: "/service-area/",
     }),
   component: ServiceAreaPage,
@@ -101,7 +101,7 @@ function ServiceAreaPage() {
       </section>
       <FinalCta
         title="Not Sure We Cover Your Address?"
-        body="Call or send a request with your location and what you'd like done. We'll let you know if we can help and talk through your estimate."
+        body="Call or send a request with your location and what you'd like done. We'll let you know if we can help and talk through your free estimate."
       />
     </SiteLayout>
   );
