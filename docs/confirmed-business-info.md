@@ -5,7 +5,7 @@ Source: Chris (owner), confirmed directly. All values live in `src/config/site.c
 | Fact | Config key | Where it appears | Notes |
 |---|---|---|---|
 | Established 2015 | `business.foundingYear` | Hero trust line, Why Choose Us, homepage About, About page, footer blurb, JSON-LD `foundingDate` | Written as "Established in 2015" / "since 2015", never as a number of years |
-| Pennsylvania Home Improvement Contractor Registration #PA130238 | `business.contractorRegistration` | Why Choose Us, About, footer, commercial and residential FAQs, JSON-LD `identifier` | A registration, not a trade licence. Never write "licensed". **Not independently verified yet: check the PA Attorney General's registry before production launch** |
+| Pennsylvania Home Improvement Contractor Registration #PA130238 | `business.contractorRegistration`, `business.contractorRegistrationVerified` (false) | **Currently hidden everywhere** (see `docs/removed-unverified-claims.md`). When verified: Why Choose Us, About, footer, commercial and residential FAQs, JSON-LD `identifier` | A registration, not a trade licence. Never write "licensed". **Not independently verified**: set the flag to true only after verification |
 | Insured through Erie Insurance | `business.insurance` | Why Choose Us, About, footer, FAQs, commercial page | No coverage amounts, bonding, certificates of insurance or OSHA claims |
 | Workers' compensation | `business.insurance.workersCompensation` | same | same |
 | Free estimates | `business.freeEstimates` | Every estimate CTA, form heading, FAQs, meta descriptions | No "instant", "no obligation" or response-time claims |

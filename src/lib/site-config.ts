@@ -20,7 +20,10 @@ export const SERVICE_AREAS = business.serviceAreas;
 export const AVAILABLE_247 = business.available247;
 export const FOUNDING_YEAR = business.foundingYear;
 // Pennsylvania Home Improvement Contractor Registration: a registration, not a trade licence.
-export const CONTRACTOR_REGISTRATION = business.contractorRegistration;
+// Empty (so every public use disappears) until business.contractorRegistrationVerified is true.
+export const CONTRACTOR_REGISTRATION = business.contractorRegistrationVerified
+  ? business.contractorRegistration
+  : "";
 export const REGISTRATION_LABEL = "Pennsylvania Home Improvement Contractor Registration";
 export const INSURANCE = business.insurance;
 export const FREE_ESTIMATES = business.freeEstimates;

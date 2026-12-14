@@ -30,9 +30,9 @@ if (/\/maps\/search\//.test(cfg.business.googleReviewsUrl ?? ""))
   notes.push(
     "business.googleReviewsUrl is a Google Maps SEARCH link (unverified). Replace it with the real Google Business Profile reviews link, and re-verify googleRating (4.9 / 77), before launch",
   );
-if (cfg.business.contractorRegistration)
+if (cfg.business.contractorRegistration && !cfg.business.contractorRegistrationVerified)
   notes.push(
-    `business.contractorRegistration (${cfg.business.contractorRegistration}) is client-confirmed but NOT independently verified. Verify it before production launch with the registration certificate or the Pennsylvania Attorney General's Home Improvement Contractor Registration office (the online search is bot-protected and has been affected by an outage). It is a registration, not a trade licence: never write "licensed".`,
+    `business.contractorRegistration (${cfg.business.contractorRegistration}) is client-confirmed but NOT independently verified, so it is HIDDEN on the public site and in structured data (docs/removed-unverified-claims.md). Verify it before showing it with the registration certificate or the Pennsylvania Attorney General's Home Improvement Contractor Registration office (the online search is bot-protected and has been affected by an outage). It is a registration, not a trade licence: never write "licensed".`,
   );
 if (cfg.business.insurance?.insured)
   notes.push(
@@ -108,6 +108,27 @@ for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) 
   notes.push(
     `redirects.json: ${redirects.paths.length} path redirects + ${Object.keys(redirects.wpIds).filter((k) => /^\d+$/.test(k)).length} WordPress ?p=ID redirects validated (no chains, all targets are canonical pages)`,
   );
+}
+
+// While the registration is unverified it must not appear anywhere public: not in the config copy
+// (FAQs, content), and not hard-coded in any source file.
+if (cfg.business.contractorRegistration && !cfg.business.contractorRegistrationVerified) {
+  const num = cfg.business.contractorRegistration;
+  const rest = JSON.stringify({
+    ...cfg,
+    business: { ...cfg.business, contractorRegistration: "" },
+  });
+  if (rest.includes(num))
+    problems.push(
+      `site.config.json shows ${num} in public copy while contractorRegistrationVerified is false`,
+    );
+  for (const file of walk(join(root, "src"))) {
+    if (/\.(png|jpe?g|webp|ico|gen\.ts)$|site\.config\.json$/i.test(file)) continue;
+    if (readFileSync(file, "utf8").includes(num))
+      problems.push(
+        `${relative(root, file)} hard-codes ${num} while the registration is unverified`,
+      );
+  }
 }
 
 for (const n of notes) console.log(`  note: ${n}`);

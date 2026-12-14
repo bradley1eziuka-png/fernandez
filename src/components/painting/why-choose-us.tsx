@@ -21,7 +21,11 @@ const REASONS = [
   {
     icon: ShieldCheck,
     title: "Insured, With Workers' Compensation",
-    description: `Insured through ${INSURANCE.carrier} and carrying workers' compensation coverage. Registered as a Pennsylvania home improvement contractor (#${CONTRACTOR_REGISTRATION}).`,
+    description: `Insured through ${INSURANCE.carrier} and carrying workers' compensation coverage.${
+      CONTRACTOR_REGISTRATION
+        ? ` Registered as a Pennsylvania home improvement contractor (#${CONTRACTOR_REGISTRATION}).`
+        : ""
+    }`,
   },
   {
     icon: HardHat,

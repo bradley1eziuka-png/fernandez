@@ -22,7 +22,13 @@
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { PHOTOS, type Photo } from "./photos";
+import { CONTRACTOR_REGISTRATION } from "./site-config";
 import { DECK_1, DECK_2, DECK_3, DECK_4, type Project } from "./projects";
+
+// Shown only once the registration is verified (business.contractorRegistrationVerified).
+const REG_FAQ = CONTRACTOR_REGISTRATION
+  ? ` We are also registered as a Pennsylvania home improvement contractor (#${CONTRACTOR_REGISTRATION}).`
+  : "";
 
 export type ServiceFaq = { q: string; a: string };
 export type GalleryItem = { photo: Photo; label: string };
@@ -385,7 +391,7 @@ const BASE_SERVICES = {
       },
       {
         q: "Are you insured?",
-        a: "Yes. Fernandez is insured through Erie Insurance and carries workers' compensation coverage. We are also registered as a Pennsylvania home improvement contractor (#PA130238).",
+        a: `Yes. Fernandez is insured through Erie Insurance and carries workers' compensation coverage.${REG_FAQ}`,
       },
       {
         q: "Is Fernandez locally owned?",
@@ -421,7 +427,11 @@ const BASE_SERVICES = {
       paragraphs: [
         "Customers and visitors judge a business by how its space looks. Fernandez Painting & Pressure Washing paints commercial interiors and exteriors, including offices, storefronts and other commercial buildings in Erie and nearby communities.",
         "A working business has hours, staff and customers, so timing matters. Tell us about your schedule and any constraints when you request a free estimate, and we'll talk through how the work could be planned.",
-        "If you own or manage a commercial property, you'll want to know who is working on it. Fernandez Painting & Pressure Washing is insured through Erie Insurance, carries workers' compensation coverage and is registered as a Pennsylvania home improvement contractor (#PA130238).",
+        `If you own or manage a commercial property, you'll want to know who is working on it. Fernandez Painting & Pressure Washing is insured through Erie Insurance${
+          CONTRACTOR_REGISTRATION
+            ? `, carries workers' compensation coverage and is registered as a Pennsylvania home improvement contractor (#${CONTRACTOR_REGISTRATION}).`
+            : " and carries workers' compensation coverage."
+        }`,
       ],
     },
     needs: {

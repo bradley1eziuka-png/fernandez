@@ -46,6 +46,7 @@
     "available247": true,
     "foundingYear": 2015,
     "contractorRegistration": "PA130238",
+    "contractorRegistrationVerified": false,
     "insurance": {
       "insured": true,
       "carrier": "Erie Insurance",
@@ -117,7 +118,7 @@
       },
       {
         "q": "Are you insured?",
-        "a": "Yes. Fernandez Painting & Pressure Washing is insured through Erie Insurance and carries workers' compensation coverage. We are also registered as a Pennsylvania home improvement contractor (#PA130238)."
+        "a": "Yes. Fernandez Painting & Pressure Washing is insured through Erie Insurance and carries workers' compensation coverage."
       },
       {
         "q": "Do you offer free estimates?",
@@ -159,8 +160,8 @@
     "locale": "en_US"
   },
   "form": {
-    "provider": "demo",
-    "formspreeId": "",
+    "provider": "formspree",
+    "formspreeId": "xqpbqyvk",
     "webhookUrl": "",
     "showDemoNotice": false
   }

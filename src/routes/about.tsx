@@ -91,11 +91,15 @@ function AboutPage() {
       <section className="section-pad bg-secondary/40">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
-            eyebrow="Insured & Registered"
+            eyebrow={CONTRACTOR_REGISTRATION ? "Insured & Registered" : "Insured"}
             title="What You Should Know Before You Hire"
             description="The basics, stated plainly, for homeowners and commercial property owners."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-8">
+          <div
+            className={`mt-12 grid gap-6 lg:gap-8 ${
+              CONTRACTOR_REGISTRATION ? "md:grid-cols-3" : "md:grid-cols-2 lg:mx-auto lg:max-w-3xl"
+            }`}
+          >
             {[
               {
                 icon: CalendarCheck,
@@ -107,11 +111,15 @@ function AboutPage() {
                 title: "Insured, with workers' compensation",
                 text: `Insured through ${INSURANCE.carrier}, and carrying workers' compensation coverage.`,
               },
-              {
-                icon: FileCheck2,
-                title: "Registered in Pennsylvania",
-                text: `${REGISTRATION_LABEL} #${CONTRACTOR_REGISTRATION}.`,
-              },
+              ...(CONTRACTOR_REGISTRATION
+                ? [
+                    {
+                      icon: FileCheck2,
+                      title: "Registered in Pennsylvania",
+                      text: `${REGISTRATION_LABEL} #${CONTRACTOR_REGISTRATION}.`,
+                    },
+                  ]
+                : []),
             ].map((item) => (
               <div
                 key={item.title}

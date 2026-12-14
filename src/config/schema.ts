@@ -65,6 +65,9 @@ export const siteConfigSchema = z.object({
     // Pennsylvania Home Improvement Contractor Registration number. A registration, NOT a
     // trade licence: never call it "licensed". Verify independently before launch.
     contractorRegistration: optionalText,
+    // Public pages show the registration ONLY when this is true. Set it to true once the number has been
+    // independently verified (see docs/removed-unverified-claims.md). Default: hidden.
+    contractorRegistrationVerified: z.boolean().default(false),
     // Insurance facts exactly as confirmed. No coverage amounts, bonding or certificates.
     insurance: z
       .object({

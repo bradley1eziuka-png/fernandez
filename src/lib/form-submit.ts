@@ -41,6 +41,7 @@ export const FORM_IS_LIVE = providerConfigured();
 export const FORM_IS_DEMO = !FORM_IS_LIVE;
 
 const GENERIC_ERROR = "We couldn't send your request.";
+const SUBMIT_TIMEOUT_MS = 15000;
 
 export async function submitEstimate(
   values: EstimateValues,
@@ -58,17 +59,22 @@ export async function submitEstimate(
     page: typeof window !== "undefined" ? window.location.href : "",
   };
 
+  // A stalled network must not leave the button on "Sending…" forever.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
   try {
     let res: Response;
     if (provider === "formspree") {
       res = await fetch(`https://formspree.io/f/${formspreeId}`, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...common, _subject: `New estimate request — ${BUSINESS_NAME}` }),
       });
     } else {
       res = await fetch(webhookUrl, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           first_name: common.name,
@@ -85,5 +91,7 @@ export async function submitEstimate(
     return { status: "error", message: GENERIC_ERROR };
   } catch {
     return { status: "error", message: GENERIC_ERROR };
+  } finally {
+    clearTimeout(timer);
   }
 }
