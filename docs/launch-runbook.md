@@ -1,27 +1,71 @@
 # Launch runbook: fernandezhomerepair.com (WordPress on IONOS -> Vercel)
 
-Do not start until every item in "Blockers" is closed and the owner has given explicit go-ahead.
+## Launch readiness status (updated 14 December 2026)
 
-## Blockers before cutover
-1. **Formspree**: recipient confirmed by Formspree, form ID created, a real test submission received in the recipient's inbox. Until then the form stays in demo mode and shows "Please Call to Request Your Free Estimate".
-2. **Contractor registration PA130238**: not independently verified. The Attorney General's online search (`hicsearch.attorneygeneral.gov`) is protected by a bot challenge, and the Attorney General's own documents say the online registration and contractor lookup was disrupted by an outage that began in August 2025. Ask Chris for his registration certificate or confirmation letter, or confirm by phone with the Attorney General's Home Improvement Contractor Registration office (717-772-2425). The site calls it a "Pennsylvania Home Improvement Contractor Registration", never a licence.
-3. **Google verification**: the live homepage carries a `google-site-verification` meta tag. It is preserved in `site.config.json` (`seo.googleSiteVerification`). The three `google-site-verification` TXT records in DNS must also stay.
-4. Final crawl of the live WordPress site on cutover day, to catch any URL added since this audit.
+**Verdict: technically ready. GO for cutover once the three critical items below are closed.** The site, form and redirects are verified on the deployed Vercel build. DNS is unchanged, WordPress is untouched and indexing is OFF.
 
-## Production environment variables (Vercel, **Production** environment only)
+### Completed
+- [x] Site approved by the client; 15 pages, one H1 each, unique titles and descriptions, canonicals on `https://fernandezhomerepair.com`, server-rendered FAQ answers (11 of 11 on the homepage), Service, BreadcrumbList and HousePainter structured data, no review or rating markup.
+- [x] 12 legacy path redirects and 13 WordPress `?p=` / `?page_id=` redirects return 301 in one hop on Vercel; slash redirects return 308; unknown URLs return 404 (`docs/migration-redirects.md`). `/quote` redirects to `/contact/`.
+- [x] Preview/production indexing separation: only the host `fernandezhomerepair.com` can be indexed (see "Indexing" below). Verified with the built server for both hosts; the live preview is noindex with `Disallow: /` and no sitemap.
+- [x] Formspree connected (form ID in `site.config.json`, `provider: "formspree"`). The recipient was verified by Formspree. A single labeled test inquiry was submitted through the deployed contact form: Formspree answered HTTP 200 `{"ok":true}` and the site showed the success state. Error handling (422, 500, network failure, 15 second timeout), validation, honeypot and duplicate-submit prevention verified with intercepted requests.
+- [x] Contractor registration PA130238 removed from every public page, the footer, FAQs and structured data because it could not be independently verified (`docs/removed-unverified-claims.md` lists each removal and how to restore it). `npm run check` fails if it reappears.
+- [x] Dependencies: TanStack security pins intact; `seroval` and `vite` patched without forced upgrades. The one remaining production advisory (zod 3.x, memory exhaustion on oversized collections) has no exposure: zod only parses the committed `site.config.json` at startup; no user or network input reaches it, and the form does not use zod. The zod 4 migration is deferred until after launch.
+- [x] Google Search Console meta verification tag kept; Google and Bing DNS verification records documented as must-keep.
+- [x] Browser verification on the deployed site: 15 pages at 1440, 1024, 820, 390 and 360 wide with no overflow, no broken images and no console errors; mobile menu, dropdown, gallery (4 cards), reviews carousel and form.
+
+### Critical items still open (cutover blockers)
+1. **Chris must confirm he received the test notification** from Formspree (sent from the deployed site on 14 December 2026, labeled "TEST - please ignore"). Until then, delivery is unconfirmed.
+2. **Decide which Vercel project owns the domain.** GitHub shows two Vercel projects building this repository (`fernandez-upl1`, which serves https://fernandez-upl1.vercel.app/, and `fernandez`). Attach `fernandezhomerepair.com` and set `VITE_ALLOW_INDEXING=true` on **one** project only. Remove or disconnect the other so a second deployment can never confuse DNS or indexing.
+3. **Cutover-day tasks that cannot be done before launch:** lower the TTL, take a fresh IONOS backup and record the full DNS zone (see "Rollback"), delete both `AAAA` records at cutover.
+
+### Optional improvements (not blockers)
+- Verify PA130238 and restore the registration claims (`docs/removed-unverified-claims.md`).
+- Photos for gutter cleaning, drywall repair and texture work; the Facebook video link.
+- Turn on Formspree spam protection (reCAPTCHA) in the Formspree dashboard; the form currently has only a honeypot.
+- Add an email field to the form if Chris wants to reply by email; Formspree can then reply directly.
+- Confirm whether gutter cleaning applies to commercial properties.
+- Migrate zod 3 to 4 on a branch, with tests.
+
+### Post-launch
+- Run the smoke tests below immediately, then the Search Console checklist.
+- Submit `https://fernandezhomerepair.com/sitemap.xml`, inspect the key URLs and the redirects, and watch Pages > Indexing daily for two weeks.
+- Compare Search Console performance with the pre-launch export; export 28 days of data before cutover as the baseline.
+- Submit one real test inquiry from `https://fernandezhomerepair.com/contact/` after the cutover and confirm delivery.
+- Keep the IONOS hosting and the backup until indexing is stable (4 to 6 weeks); do not cancel anything before then.
+
+## Production environment variables (Vercel, **Production** environment only, on the one project that owns the domain)
 | Variable | Value | Notes |
 |---|---|---|
-| `VITE_ALLOW_INDEXING` | `true` | Build-time. Without it the whole site is noindex. Never set in Preview or Development |
-| `VITE_FORMSPREE_ID` | the Formspree form ID | Build-time. Set only after the recipient is confirmed. Leave unset to keep the form in demo mode |
+| `VITE_ALLOW_INDEXING` | `true` | **The only variable required.** Build-time: redeploy after setting. Never set it in Preview or Development |
+| `VITE_FORMSPREE_ID` | not needed | The form ID (`xqpbqyvk`) is in `site.config.json`. If set, the variable overrides it |
 
-Nothing else is required. `seo.siteUrl` (https://fernandezhomerepair.com) lives in `site.config.json`; the build refuses to run with indexing ON if it is not an https production origin. Changing either variable needs a redeploy.
+`seo.siteUrl` (`https://fernandezhomerepair.com`) lives in `site.config.json`; the build refuses to run with indexing ON if it is not an https production origin.
 
-How indexing is decided at request time: the production hostname `fernandezhomerepair.com` with `VITE_ALLOW_INDEXING=true` is indexable. Every other host (`*.vercel.app`, `www`, previews, localhost) receives `X-Robots-Tag: noindex, nofollow`, a robots meta tag, `Disallow: /` in robots.txt and a 404 for `/sitemap.xml`, even when the build has indexing ON.
+### Indexing: how the preview stays non-indexable
+The same production build serves both `fernandezhomerepair.com` and `fernandez-upl1.vercel.app`, so indexing is decided per request by hostname (`src/lib/edge-rules.ts`, called from `src/server.ts`):
+
+| Host | With `VITE_ALLOW_INDEXING=true` |
+|---|---|
+| `fernandezhomerepair.com` | no noindex tag or header; `robots.txt` = `Allow: /` plus the sitemap line; `/sitemap.xml` lists 15 URLs |
+| `fernandez-upl1.vercel.app`, any other `*.vercel.app`, `www`, localhost | `X-Robots-Tag: noindex, nofollow`, a robots meta tag, `robots.txt` = `Disallow: /`, `/sitemap.xml` = 404 |
+
+Without the variable, **every** host is noindex. Canonicals always point at `https://fernandezhomerepair.com`. The preview's `Disallow: /` stops crawlers before they read the noindex tag, which is intended: the preview should not be crawled at all.
+
+Verify after setting the variable and redeploying:
+```
+curl -sI https://fernandezhomerepair.com/ | grep -i x-robots      # expect nothing
+curl -s  https://fernandezhomerepair.com/robots.txt               # expect Allow: / and Sitemap line
+curl -sI https://fernandez-upl1.vercel.app/ | grep -i x-robots    # expect noindex, nofollow
+curl -s  https://fernandez-upl1.vercel.app/robots.txt             # expect Disallow: /
+curl -s -o /dev/null -w "%{http_code}" https://fernandez-upl1.vercel.app/sitemap.xml   # expect 404
+```
+A custom domain is served from the same deployment, so the first check only works after the domain is attached and DNS has switched. Until then, the host behaviour has been verified with the built server for both hostnames.
 
 ## Pre-cutover (24-48 hours before)
 1. Lower the TTL on the apex and `www` records at IONOS (currently about 1 hour) to 300 seconds.
 2. Add `fernandezhomerepair.com` and `www.fernandezhomerepair.com` to the Vercel project (www set to redirect 308 to the apex). Vercel shows the exact records to use; do not trust remembered values.
-3. Deploy the approved commit with the Production environment variables above. Check `https://fernandez-upl1.vercel.app/robots.txt` still says `Disallow: /`.
+3. Set `VITE_ALLOW_INDEXING=true` (Production only) on the project that owns the domain and redeploy. This is safe before the DNS switch: the `*.vercel.app` URL stays noindex because indexing is decided per hostname. Check `https://fernandez-upl1.vercel.app/robots.txt` still says `Disallow: /` and its `X-Robots-Tag` is `noindex, nofollow`.
 4. Take a fresh IONOS WordPress backup (files and database) and record its date.
 5. Export the current live `sitemap.xml` and a crawl list for later comparison.
 
