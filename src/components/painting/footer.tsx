@@ -203,7 +203,17 @@ export function Footer() {
           <p className="text-center text-xs text-white/55 sm:text-left">
             © {year} {BUSINESS_NAME}. All rights reserved.
           </p>
-          <p className="text-xs text-white/55">Painting & Pressure Washing · Erie, PA</p>
+          <p className="text-xs text-white/55">
+            Painting & Pressure Washing · Erie, PA ·{" "}
+            <a
+              href="https://getarclo.com"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              Website by Arclo
+            </a>
+          </p>
         </div>
       </div>
     </footer>
