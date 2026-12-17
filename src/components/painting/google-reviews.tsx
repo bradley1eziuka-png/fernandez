@@ -20,7 +20,7 @@ function initials(name: string) {
   return (first + last).toUpperCase();
 }
 
-function GoogleG({ className }: { className?: string }) {
+export function GoogleG({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden className={className}>
       <path

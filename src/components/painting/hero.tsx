@@ -7,14 +7,16 @@ import {
   FOUNDING_YEAR,
   FREE_ESTIMATES,
   GOOGLE_RATING,
+  GOOGLE_REVIEWS_URL,
   INSURANCE,
 } from "@/lib/site-config";
 import { PHOTOS } from "@/lib/photos";
 import { PhotoImg } from "./photo";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
+import { GoogleG } from "./google-reviews";
 
-// One quiet line under the rating: the strongest confirmed trust signals, not all of them.
+// One quiet line under the CTAs: the strongest confirmed trust signals, not all of them.
 const HERO_TRUST = [
   FREE_ESTIMATES && "Free estimates",
   INSURANCE.insured && "Insured",
@@ -49,6 +51,33 @@ export function Hero() {
               {COPY.hero.eyebrow}
             </p>
 
+            {GOOGLE_RATING.rating && (
+              <a
+                href={GOOGLE_REVIEWS_URL || undefined}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Rated ${GOOGLE_RATING.rating} out of 5 stars from ${GOOGLE_RATING.count} Google reviews (opens in a new tab)`}
+                className="mb-5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/25 bg-white/10 py-1.5 pr-3 pl-1.5 min-[360px]:gap-2 min-[360px]:pr-4 text-white backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white">
+                  <GoogleG className="size-4" />
+                </span>
+                <span className="flex shrink-0 items-center gap-0.5" aria-hidden>
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star
+                      key={i}
+                      className="size-3 min-[360px]:size-3.5"
+                      fill="#FBBC04"
+                      stroke="none"
+                    />
+                  ))}
+                </span>
+                <span className="whitespace-nowrap text-[11px] font-semibold min-[360px]:text-xs min-[400px]:text-sm">
+                  {GOOGLE_RATING.rating} on Google · {GOOGLE_RATING.count} Reviews
+                </span>
+              </a>
+            )}
+
             <h1 className="font-display text-balance text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-white [word-break:break-word] min-[400px]:text-[2.6rem] sm:text-5xl lg:text-[3.25rem]">
               {COPY.hero.headline}
             </h1>
@@ -71,15 +100,7 @@ export function Hero() {
               </a>
             </div>
 
-            {GOOGLE_RATING.rating && (
-              <p className="mt-7 flex items-center gap-2 text-sm font-semibold text-white">
-                <Star className="size-4 fill-accent text-accent" aria-hidden />
-                <span>
-                  {GOOGLE_RATING.rating} Stars · {GOOGLE_RATING.count} Google Reviews
-                </span>
-              </p>
-            )}
-            {HERO_TRUST && <p className="mt-2 text-sm font-medium text-white/80">{HERO_TRUST}</p>}
+            {HERO_TRUST && <p className="mt-7 text-sm font-medium text-white/80">{HERO_TRUST}</p>}
           </div>
 
           {/* Right column ~40% — premium estimate form card */}
