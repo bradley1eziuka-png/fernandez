@@ -16,6 +16,7 @@ import { BUSINESS_NAME } from "./site-config";
 export type EstimateValues = {
   name: string;
   phone: string;
+  email: string;
   service: string;
   details: string;
 };
@@ -53,6 +54,8 @@ export async function submitEstimate(
   const common = {
     name: values.name.trim(),
     phone: values.phone.trim(),
+    // Optional: only sent when given, so Formspree never receives an empty email.
+    ...(values.email.trim() ? { email: values.email.trim() } : {}),
     service: values.service,
     message: values.details.trim(),
     business: BUSINESS_NAME,
@@ -79,6 +82,7 @@ export async function submitEstimate(
         body: JSON.stringify({
           first_name: common.name,
           phone: common.phone,
+          ...(common.email ? { email: common.email } : {}),
           service_needed: common.service,
           message: common.message,
           source: "website-estimate-form",

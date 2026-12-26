@@ -12,11 +12,15 @@ const SERVICE_OPTIONS = [...SERVICE_LIST.map((s) => s.title), "Other / Not Sure"
 type Values = {
   name: string;
   phone: string;
+  email: string;
   service: string;
   details: string;
 };
 
-const EMPTY: Values = { name: "", phone: "", service: "", details: "" };
+const EMPTY: Values = { name: "", phone: "", email: "", service: "", details: "" };
+
+// Email is optional; when given it must look like name@domain.tld.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Premium white estimate form card. Used in the hero on the homepage.
 // Delivery is handled by src/lib/form-submit.ts (Formspree, GHL webhook, or
@@ -41,6 +45,8 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     if (values.name.trim().length < 2) next.name = "Please enter your first name.";
     if (values.phone.replace(/\D/g, "").length < 7)
       next.phone = "Please enter a valid phone number.";
+    const email = values.email.trim();
+    if (email && !EMAIL_RE.test(email)) next.email = "Please enter a valid email address.";
     if (!values.service) next.service = "Please select a service.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -203,6 +209,27 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             />
             {errors.phone && (
               <p className="mt-1.5 text-xs font-medium text-destructive">{errors.phone}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="est-email" className="mb-1.5 block text-sm font-semibold text-primary">
+              Email Address (Optional)
+            </label>
+            <input
+              id="est-email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={values.email}
+              onChange={(e) => update("email", e.target.value)}
+              placeholder="your@email.com"
+              className={`${fieldBase} ${errors.email ? fieldErr : fieldOk}`}
+              aria-invalid={!!errors.email}
+            />
+            {errors.email && (
+              <p className="mt-1.5 text-xs font-medium text-destructive">{errors.email}</p>
             )}
           </div>
 
