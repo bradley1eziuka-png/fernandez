@@ -1,3 +1,4 @@
+import { REVEAL_BOOT_SCRIPT } from "@/lib/reveal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -105,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
     ],
-    scripts: [{ type: "application/ld+json", children: localBusinessJsonLd() }],
+    scripts: [
+      { children: REVEAL_BOOT_SCRIPT },
+      { type: "application/ld+json", children: localBusinessJsonLd() },
+    ],
     styles: brandColorCss() ? [{ children: brandColorCss() }] : [],
   }),
   shellComponent: RootShell,
@@ -116,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

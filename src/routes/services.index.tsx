@@ -48,7 +48,7 @@ function ServicesPage() {
           />
           <ul className="mt-8 space-y-3 text-base leading-relaxed text-muted-foreground">
             {GUIDE.map((line) => (
-              <li key={line} className="flex gap-3">
+              <li key={line} data-reveal className="flex gap-3">
                 <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                 <span>
                   <RichText text={line} />

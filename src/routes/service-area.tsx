@@ -40,6 +40,7 @@ function ServiceAreaPage() {
             {SERVICE_AREA_NAMES.map((name) => (
               <li
                 key={name}
+                data-reveal
                 className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-4 font-display text-base font-semibold text-primary shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
               >
                 <MapPin className="size-5 shrink-0 text-accent-text" aria-hidden />
@@ -47,7 +48,10 @@ function ServiceAreaPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground">
+          <p
+            data-reveal
+            className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground"
+          >
             Don&apos;t see your town? We may still be able to help.{" "}
             <a
               href="/contact/"
@@ -69,7 +73,7 @@ function ServiceAreaPage() {
           />
           <ul className="mt-10 grid gap-3 sm:grid-cols-2">
             {SERVICE_LIST.map((service) => (
-              <li key={service.slug}>
+              <li key={service.slug} data-reveal>
                 <a
                   href={service.path}
                   className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-5 py-4 font-display text-base font-semibold text-primary shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)] transition-colors hover:border-accent/50 hover:text-accent-text"
@@ -80,7 +84,10 @@ function ServiceAreaPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground">
+          <p
+            data-reveal
+            className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground"
+          >
             See what finished work looks like in our{" "}
             <a
               href="/portfolio/"

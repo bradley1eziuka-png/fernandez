@@ -44,6 +44,7 @@ function AlsoCard({ service }: { service: ServiceConfig }) {
   return (
     <a
       href={service.path}
+      data-reveal
       className="group flex overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)]"
     >
       <div className="relative w-28 shrink-0 overflow-hidden sm:w-40">
@@ -81,7 +82,10 @@ function AlsoCard({ service }: { service: ServiceConfig }) {
 function ServiceCard({ service, compact = false }: { service: ServiceConfig; compact?: boolean }) {
   const Icon = ICONS[service.key];
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)]">
+    <article
+      data-reveal
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)]"
+    >
       <div className="relative aspect-[4/3] overflow-hidden">
         {service.photo ? (
           <>

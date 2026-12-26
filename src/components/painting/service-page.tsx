@@ -103,14 +103,17 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         >
           <div>
             <SectionHeading align="left" eyebrow="The Service" title={service.intro.title} />
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <div
+              data-reveal
+              className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
               {service.intro.paragraphs.map((p) => (
                 <p key={p}>
                   <RichText text={p} />
                 </p>
               ))}
             </div>
-            <div className="mt-8">
+            <div data-reveal className="mt-8">
               <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
                 Get a Free Estimate
                 <ArrowRight className="size-4" />
@@ -118,7 +121,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             </div>
           </div>
           {introPhoto && (
-            <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
+            <div
+              data-reveal
+              className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+            >
               <PhotoImg
                 photo={introPhoto}
                 sizes="(min-width: 1024px) 560px, 100vw"
@@ -141,6 +147,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             {service.needs.items.map((item) => (
               <div
                 key={item.title}
+                data-reveal
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_45px_-22px_rgba(0,0,0,0.25)]"
               >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
@@ -167,6 +174,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               {service.benefits.items.map((item) => (
                 <div
                   key={item.title}
+                  data-reveal
                   className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_20px_45px_-22px_rgba(0,0,0,0.25)]"
                 >
                   <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
@@ -190,7 +198,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <div>
             <SectionHeading align="left" eyebrow="Prep & Finish" title={service.prep.title} />
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <div
+              data-reveal
+              className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
               {service.prep.paragraphs.map((p) => (
                 <p key={p}>
                   <RichText text={p} />
@@ -198,7 +209,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               ))}
             </div>
           </div>
-          <div className="self-start rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]">
+          <div
+            data-reveal
+            className="self-start rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+          >
             <h2 className="font-display text-xl font-semibold tracking-tight text-primary">
               {service.surfaces.title}
             </h2>
@@ -227,6 +241,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               {service.gallery.map((item) => (
                 <figure
                   key={item.photo.src}
+                  data-reveal
                   className="group relative overflow-hidden rounded-2xl border border-border shadow-[0_2px_20px_-14px_rgba(0,0,0,0.18)]"
                 >
                   <PhotoImg
@@ -297,7 +312,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             {service.related.items.map((item) => {
               const target = SERVICES[item.key];
               return (
-                <li key={item.key}>
+                <li key={item.key} data-reveal>
                   <a
                     href={target.path}
                     className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/40"
@@ -333,6 +348,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               <AccordionItem
                 key={faq.q}
                 value={`item-${i}`}
+                data-reveal
                 className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
               >
                 <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
@@ -365,7 +381,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           />
           <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/90 to-primary/75" />
         </div>
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
+        <div data-reveal className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             {service.cta.title}
           </h2>

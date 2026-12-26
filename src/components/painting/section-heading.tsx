@@ -21,7 +21,10 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const centered = align === "center";
   return (
-    <div className={cn("max-w-2xl", centered ? "mx-auto text-center" : "text-left", className)}>
+    <div
+      data-reveal
+      className={cn("max-w-2xl", centered ? "mx-auto text-center" : "text-left", className)}
+    >
       {eyebrow && (
         <div
           className={cn(

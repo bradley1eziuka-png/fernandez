@@ -35,6 +35,7 @@ export function ProjectCard({
   const wide = project.layout === "wide" && !equalWidth;
   return (
     <article
+      data-reveal
       className={cn(
         "flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-[0_2px_20px_-12px_rgba(0,0,0,0.12)] sm:p-5",
         wide && "lg:col-span-2 lg:flex-row lg:items-center lg:gap-10 lg:p-6",
@@ -97,7 +98,10 @@ export function ProjectCard({
 // A completed or in-action photo without a before/after partner.
 export function PhotoTile({ item, sizes }: { item: GalleryPhoto; sizes: string }) {
   return (
-    <figure className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-border bg-card">
+    <figure
+      data-reveal
+      className="mb-5 break-inside-avoid overflow-hidden rounded-xl border border-border bg-card"
+    >
       <PhotoImg photo={item.photo} sizes={sizes} className="block h-auto w-full" />
       <figcaption className="px-4 py-3 text-sm font-medium text-primary">{item.caption}</figcaption>
     </figure>

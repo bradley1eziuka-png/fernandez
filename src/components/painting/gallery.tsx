@@ -27,7 +27,7 @@ export function Gallery() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div data-reveal className="mt-12 text-center">
           <a href="/portfolio/" className={ctaButton({ variant: "solid", size: "lg" })}>
             View Full Gallery
             <ArrowRight className="size-4" />

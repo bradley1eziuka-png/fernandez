@@ -15,6 +15,7 @@ export function Testimonials() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {items.map((t) => (
             <figure
+              data-reveal
               key={`${t.author}-${t.quote.slice(0, 24)}`}
               className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
             >

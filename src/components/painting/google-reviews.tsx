@@ -169,7 +169,7 @@ export function GoogleReviews() {
         />
 
         {GOOGLE_RATING.rating && (
-          <div className="mt-8 flex items-center justify-center gap-3 text-primary">
+          <div data-reveal className="mt-8 flex items-center justify-center gap-3 text-primary">
             <span className="sr-only">
               Rated {GOOGLE_RATING.rating} out of 5 stars based on {GOOGLE_RATING.count} Google
               reviews
@@ -189,6 +189,7 @@ export function GoogleReviews() {
         )}
 
         <div
+          data-reveal
           className="mt-10"
           role="region"
           aria-roledescription="carousel"
@@ -276,7 +277,7 @@ export function GoogleReviews() {
           </div>
         </div>
 
-        <div className="mt-8 text-center">
+        <div data-reveal className="mt-8 text-center">
           {GOOGLE_REVIEWS_URL && (
             <a
               href={GOOGLE_REVIEWS_URL}

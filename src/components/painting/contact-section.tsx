@@ -16,7 +16,10 @@ export function ContactSection() {
           description="Use the form at the top of the page, call, or send an email. However you reach out, we'll be in touch about your project."
         />
 
-        <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-border bg-secondary/50 p-8 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]">
+        <div
+          data-reveal
+          className="mx-auto mt-10 max-w-lg rounded-2xl border border-border bg-secondary/50 p-8 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+        >
           <p className="text-sm font-medium uppercase tracking-[0.16em] text-muted-foreground">
             Prefer to call?
           </p>
@@ -32,7 +35,7 @@ export function ContactSection() {
           </p>
         </div>
 
-        <p className="mt-6 text-sm text-muted-foreground">
+        <p data-reveal className="mt-6 text-sm text-muted-foreground">
           Prefer email?{" "}
           <a
             href={`mailto:${BUSINESS_EMAIL}`}

@@ -50,7 +50,10 @@ function AboutPage() {
 
       <section className="section-pad bg-background">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
+          <div
+            data-reveal
+            className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]"
+          >
             <PhotoImg
               photo={PHOTOS.about}
               sizes="(min-width: 1024px) 560px, 100vw"
@@ -63,7 +66,10 @@ function AboutPage() {
               eyebrow="Our Story"
               title="Learning the Trades, Then Building a Business in Erie"
             />
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <div
+              data-reveal
+              className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+            >
               <p>
                 Christian Fernandez spent years working in the trades under and alongside
                 contractors throughout the Pittsburgh area. That is where he built the hands-on
@@ -123,6 +129,7 @@ function AboutPage() {
             ].map((item) => (
               <div
                 key={item.title}
+                data-reveal
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
               >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary text-accent shadow-sm">
@@ -151,6 +158,7 @@ function AboutPage() {
             {QUOTES.map((r) => (
               <figure
                 key={r.id}
+                data-reveal
                 className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
               >
                 <blockquote className="flex-1 text-[0.95rem] leading-relaxed text-muted-foreground">
@@ -163,7 +171,10 @@ function AboutPage() {
               </figure>
             ))}
           </div>
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div
+            data-reveal
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
             {GOOGLE_REVIEWS_URL && (
               <a
                 href={GOOGLE_REVIEWS_URL}
@@ -195,7 +206,7 @@ function AboutPage() {
           />
           <ul className="mt-12 grid gap-3 sm:grid-cols-2">
             {SERVICE_LIST.map((service) => (
-              <li key={service.slug}>
+              <li key={service.slug} data-reveal>
                 <a
                   href={service.path}
                   className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-5 py-4 font-display text-base font-semibold text-primary shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)] transition-colors hover:border-accent/50 hover:text-accent-text"
@@ -206,7 +217,10 @@ function AboutPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground">
+          <p
+            data-reveal
+            className="mt-8 text-center text-[0.95rem] leading-relaxed text-muted-foreground"
+          >
             Want to see finished work? Visit the{" "}
             <a
               href="/portfolio/"

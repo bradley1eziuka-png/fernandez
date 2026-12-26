@@ -16,7 +16,7 @@ export function ServiceAreaSection() {
           title="Serving Erie and the Surrounding Communities"
           description={`Based in Erie, Fernandez also takes on projects in nearby communities, including ${nearby.slice(0, -1).join(", ")} and ${nearby[nearby.length - 1]}.`}
         />
-        <ul className="mt-10 flex flex-wrap justify-center gap-3">
+        <ul data-reveal className="mt-10 flex flex-wrap justify-center gap-3">
           {SERVICE_AREA_NAMES.map((name) => (
             <li
               key={name}
@@ -27,7 +27,7 @@ export function ServiceAreaSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-10">
+        <div data-reveal className="mt-10">
           <a href="/service-area/" className={ctaButton({ variant: "solid", size: "md" })}>
             See Our Service Area
             <ArrowRight className="size-4" />

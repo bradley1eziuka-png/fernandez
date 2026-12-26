@@ -10,7 +10,7 @@ export function Trust() {
   return (
     <section className="section-pad bg-background">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-        <div className="relative">
+        <div data-reveal className="relative">
           <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
             <PhotoImg
               photo={PHOTOS.about}
@@ -22,12 +22,15 @@ export function Trust() {
 
         <div>
           <SectionHeading align="left" eyebrow={COPY.about.eyebrow} title={COPY.about.title} />
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <div
+            data-reveal
+            className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg"
+          >
             {COPY.about.body.split("\n\n").map((para) => (
               <p key={para.slice(0, 24)}>{para}</p>
             ))}
           </div>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div data-reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
               Get a Free Estimate
               <ArrowRight className="size-4" />

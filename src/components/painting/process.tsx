@@ -40,6 +40,7 @@ export function Process() {
             {STEPS.map((step) => (
               <div
                 key={step.number}
+                data-reveal
                 className="relative flex flex-col items-center text-center sm:items-start sm:text-left"
               >
                 <span className="flex size-14 items-center justify-center rounded-full border-2 border-accent bg-background font-display text-xl font-semibold text-accent-text shadow-sm">

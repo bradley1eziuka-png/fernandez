@@ -120,7 +120,7 @@ function PortfolioPage() {
       {/* ── Section E: Conversion CTA ── */}
       <section className="relative isolate overflow-hidden bg-primary">
         <div className="absolute inset-0 -z-10 bg-linear-to-br from-primary to-navy-soft" />
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24">
+        <div data-reveal className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24">
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Have a Project Like These in Mind?
           </h2>
@@ -160,7 +160,7 @@ function GallerySection({
 }) {
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div data-reveal className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display text-2xl font-semibold tracking-tight text-primary">{title}</h3>
         <a
           href={href}

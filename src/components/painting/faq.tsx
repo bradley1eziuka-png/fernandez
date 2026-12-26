@@ -23,6 +23,7 @@ export function Faq() {
             <AccordionItem
               key={faq.q}
               value={`item-${i}`}
+              data-reveal
               className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
             >
               <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
