@@ -19,7 +19,7 @@ type Values = {
 
 const EMPTY: Values = { name: "", phone: "", email: "", service: "", details: "" };
 
-// Email is optional; when given it must look like name@domain.tld.
+// Email is required and must look like name@domain.tld.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Premium white estimate form card. Used in the hero on the homepage.
@@ -46,7 +46,8 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     if (values.phone.replace(/\D/g, "").length < 7)
       next.phone = "Please enter a valid phone number.";
     const email = values.email.trim();
-    if (email && !EMAIL_RE.test(email)) next.email = "Please enter a valid email address.";
+    if (!email) next.email = "Please enter your email address.";
+    else if (!EMAIL_RE.test(email)) next.email = "Please enter a valid email address.";
     if (!values.service) next.service = "Please select a service.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -215,7 +216,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
 
             <div>
               <label htmlFor="est-email" className="mb-1 block text-sm font-semibold text-primary">
-                Email Address (Optional)
+                Email Address <span className="text-accent-text">*</span>
               </label>
               <input
                 id="est-email"

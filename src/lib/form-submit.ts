@@ -54,8 +54,7 @@ export async function submitEstimate(
   const common = {
     name: values.name.trim(),
     phone: values.phone.trim(),
-    // Optional: only sent when given, so Formspree never receives an empty email.
-    ...(values.email.trim() ? { email: values.email.trim() } : {}),
+    email: values.email.trim(),
     service: values.service,
     message: values.details.trim(),
     business: BUSINESS_NAME,
