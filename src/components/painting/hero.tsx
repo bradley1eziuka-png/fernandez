@@ -30,7 +30,10 @@ const HERO_TRUST = [
 // the order: headline/description → CTAs → form.
 export function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-[92vh] items-center overflow-hidden">
+    <section
+      id="top"
+      className="relative isolate flex min-h-[92vh] items-center lg:min-h-svh overflow-hidden"
+    >
       <div className="absolute inset-0 -z-10">
         <PhotoImg
           photo={PHOTOS.hero}
@@ -42,8 +45,8 @@ export function Hero() {
         <div className="absolute inset-0 bg-linear-to-r from-primary/80 via-primary/40 to-primary/10" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 lg:py-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 lg:pt-24 lg:pb-6">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           {/* Left column ~55% */}
           <div className="max-w-xl">
             <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
